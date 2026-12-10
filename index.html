@@ -26,7 +26,7 @@ a{color:inherit;text-decoration:none}
 .mono{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 /* progress + counter */
 .bar{position:fixed;left:0;top:0;height:3px;width:100%;background:var(--acc);transform-origin:left;transform:scaleX(var(--p,0));z-index:30}
-.cnt{position:fixed;left:var(--pad);bottom:24px;z-index:20;color:var(--mute);display:flex;gap:10px;align-items:center}
+.cnt{position:fixed;left:calc(var(--pad) - 10px);bottom:18px;z-index:20;color:var(--mute);display:flex;gap:10px;align-items:center;background:var(--bg);padding:8px 10px;border-radius:10px;transition:background .9s var(--ease)}
 .cnt b{color:var(--fg);font-weight:500}
 .cnt i{display:block;width:34px;height:1px;background:var(--line)}
 /* header */
