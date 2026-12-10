@@ -4,726 +4,528 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Tristan Clinton</title>
-<meta name="description" content="Tristan Clinton - growth and fundraising advisor.">
+<meta name="description" content="Tristan Clinton - Growth and fundraising advisor, San Francisco.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
-  :root{
-    --ink:#33203b;
-    --ink-soft:#5b4360;
-    --paper:#fff8ec;
-    --night:#0b1026;
-    --accent:#e4572e;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'Bricolage Grotesque',sans-serif;
-    color:var(--ink);
-    background:#ffe3b3;
-    overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
-  }
-  ::selection{background:#e4572e;color:#fff8ec}
-
-  /* ---------- grain ---------- */
-  .grain{
-    position:fixed;inset:-50%;z-index:60;pointer-events:none;
-    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
-    opacity:.07;mix-blend-mode:overlay;
-  }
-
-  /* ---------- header ---------- */
-  header{
-    position:fixed;top:0;left:0;right:0;z-index:50;
-    display:flex;align-items:center;justify-content:space-between;
-    padding:20px 32px;
-  }
-  .brand{font-weight:700;font-size:1.05rem;letter-spacing:.01em;color:#fff8ec;text-decoration:none;text-shadow:0 1px 12px rgba(51,32,59,.45)}
-  nav{display:flex;gap:26px;align-items:center}
-  nav a{
-    font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;
-    color:#fff8ec;text-decoration:none;text-shadow:0 1px 10px rgba(51,32,59,.5);
-    opacity:.9;transition:opacity .2s;
-  }
-  nav a:hover{opacity:1}
-  nav a.book{
-    background:#fff8ec;color:var(--ink);text-shadow:none;
-    padding:9px 18px;border-radius:999px;font-weight:500;
-    box-shadow:0 4px 18px rgba(51,32,59,.25);transition:transform .2s, box-shadow .2s;
-  }
-  nav a.book:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(51,32,59,.3)}
-
-  /* ---------- progress rail ---------- */
-  .rail{
-    position:fixed;right:26px;top:50%;transform:translateY(-50%);z-index:50;
-    display:flex;flex-direction:column;gap:18px;
-  }
-  .rail a{
-    display:flex;align-items:center;gap:10px;flex-direction:row-reverse;
-    text-decoration:none;color:#fff8ec;
-    font-family:'JetBrains Mono',monospace;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;
-  }
-  .rail a span.lbl{opacity:0;transform:translateX(6px);transition:opacity .25s,transform .25s;text-shadow:0 1px 8px rgba(0,0,0,.5)}
-  .rail a:hover span.lbl,.rail a.on span.lbl{opacity:.95;transform:translateX(0)}
-  .rail a i{
-    width:8px;height:8px;border-radius:50%;background:transparent;
-    border:1.5px solid #fff8ec;box-shadow:0 1px 8px rgba(0,0,0,.35);
-    transition:background .25s,transform .25s;
-  }
-  .rail a.on i{background:#fff8ec;transform:scale(1.25)}
-
-  /* ---------- scenes ---------- */
-  section.scene{position:relative;min-height:100vh;overflow:hidden;display:flex;align-items:center;justify-content:center}
-  .scene svg.art{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .layer{will-change:transform}
-
-  .content{position:relative;z-index:5;text-align:center;padding:120px 24px}
-
-  .kicker{
-    font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;
-    display:inline-flex;align-items:center;gap:10px;margin-bottom:22px;
-  }
-  .kicker::before,.kicker::after{content:"";width:26px;height:1px;background:currentColor;opacity:.6}
-
-  h1.hero{
-    font-size:clamp(2.6rem,6.5vw,5rem);line-height:1.02;font-weight:800;letter-spacing:-.02em;
-    color:var(--ink);
-  }
-  h1.hero em{font-style:normal;color:inherit}
-  #top{align-items:flex-start}
-  #top .content{padding-top:clamp(96px,15vh,140px)}
-  .hero-sub{
-    margin-top:26px;font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;
-    color:#4d2f54;
-  }
-
-  .scroll-cue{
-    position:absolute;bottom:34px;left:50%;transform:translateX(-50%);z-index:6;
-    font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;
-    color:#fff8ec;text-shadow:0 1px 8px rgba(0,0,0,.4);
-    display:flex;flex-direction:column;align-items:center;gap:10px;
-  }
-  .scroll-cue::after{
-    content:"";width:1px;height:44px;background:linear-gradient(#fff8ec,transparent);
-    animation:drip 2s ease-in-out infinite;
-  }
-  @keyframes drip{0%{transform:scaleY(0);transform-origin:top}45%{transform:scaleY(1);transform-origin:top}55%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-
-  /* ---------- cards ---------- */
-  .card{
-    background:var(--paper);
-    border-radius:22px;
-    padding:52px 56px;
-    max-width:560px;
-    box-shadow:0 24px 70px rgba(25,10,35,.35);
-    text-align:left;
-    opacity:0;transform:translateY(34px);
-    transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);
-  }
-  .card.in{opacity:1;transform:translateY(0)}
-  .card h2{font-size:clamp(2rem,4.4vw,3rem);font-weight:800;letter-spacing:-.01em;margin-bottom:18px}
-  .card p{font-size:1.08rem;line-height:1.65;color:var(--ink-soft);font-weight:400}
-  .card .actions{margin-top:30px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-  .btn{
-    display:inline-block;background:var(--ink);color:#fff8ec;text-decoration:none;
-    padding:14px 26px;border-radius:999px;font-weight:600;font-size:.95rem;
-    transition:transform .2s,box-shadow .2s,background .2s;
-    box-shadow:0 8px 24px rgba(51,32,59,.25);
-  }
-  .btn:hover{transform:translateY(-2px);background:#4a2c52;box-shadow:0 12px 30px rgba(51,32,59,.35)}
-  .btn.alt{background:transparent;color:var(--ink);box-shadow:none;border:1.5px solid var(--ink);font-weight:500}
-  .btn.alt:hover{background:var(--ink);color:#fff8ec}
-  .txtlink{
-    font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.06em;
-    color:var(--ink);text-decoration:none;border-bottom:1.5px solid rgba(51,32,59,.35);
-    padding-bottom:2px;transition:border-color .2s;
-  }
-  .txtlink:hover{border-color:var(--ink)}
-
-  .stop-tag{
-    font-family:'JetBrains Mono',monospace;font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;
-    color:#a08aa5;margin-bottom:14px;display:block;
-  }
-
-  /* ---------- valley strip ---------- */
-  .valley{
-    position:relative;padding:120px 6vw 130px;
-    background:linear-gradient(180deg,#aee3f5 0%,#e8f9ff 55%,#dff3d8 100%);
-    overflow:hidden;
-  }
-  .valley .content{padding:0;max-width:1000px;margin:0 auto}
-  .valley h2{color:var(--ink);font-size:clamp(2rem,5vw,3.4rem);font-weight:800;letter-spacing:-.01em;text-align:center}
-  .valley .kicker{color:#3e6b3a}
-  .valley-grid{
-    margin-top:60px;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;
-  }
-  .stop{
-    background:#fff8ec;border-radius:18px;overflow:hidden;
-    box-shadow:0 16px 44px rgba(46,80,40,.18);
-    opacity:0;transform:translateY(30px);
-    transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);
-  }
-  .stop.in{opacity:1;transform:translateY(0)}
-  .stop:nth-child(2){transition-delay:.12s}
-  .stop:nth-child(3){transition-delay:.24s}
-  .stop:nth-child(4){transition-delay:.36s}
-  .stop svg{display:block;width:100%;height:auto}
-  .stop .cap{
-    padding:14px 16px;font-family:'JetBrains Mono',monospace;font-size:.68rem;
-    letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);
-    border-top:1.5px dashed rgba(51,32,59,.18);
-  }
-
-  /* ---------- partner / night ---------- */
-  .partner-card{
-    display:flex;gap:26px;align-items:center;
-  }
-  .avatar{
-    width:84px;height:84px;border-radius:50%;flex:none;
-    background:linear-gradient(135deg,#e4572e,#8e3b72);
-    display:flex;align-items:center;justify-content:center;
-    font-weight:800;font-size:1.7rem;color:#fff8ec;letter-spacing:.02em;
-  }
-  .partner-card h2{margin-bottom:4px}
-  .partner-card .role{color:var(--ink-soft);font-size:1rem;margin-bottom:14px}
-  .partner-card .actions{margin-top:6px}
-
-  footer{
-    position:relative;background:var(--night);color:#cfd4ea;
-    padding:60px 32px 70px;text-align:center;
-    font-family:'JetBrains Mono',monospace;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;
-  }
-  footer .fl{display:flex;gap:26px;justify-content:center;margin-top:18px}
-  footer a{color:#fff8ec;text-decoration:none;border-bottom:1px solid rgba(255,248,236,.35);padding-bottom:2px}
-  footer a:hover{border-color:#fff8ec}
-
-  @media (max-width:1320px){
-    .rail a span.lbl{display:none}
-  }
-  @media (max-width:900px){
-    .valley-grid{grid-template-columns:repeat(2,1fr)}
-  }
-  @media (max-width:640px){
-    header{padding:16px 18px}
-    nav{gap:16px}
-    nav a:not(.book){display:none}
-    .rail{display:none}
-    .card{padding:36px 26px;max-width:100%}
-    .content{padding:100px 18px}
-    h1.hero{font-size:clamp(2rem,9vw,2.6rem)}
-    #top .content{padding-top:90px}
-    .valley{padding:90px 5vw 100px}
-    .valley-grid{gap:14px}
-  }
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    .layer{transform:none!important}
-    .card,.stop{opacity:1!important;transform:none!important;transition:none}
-    .scroll-cue::after{animation:none}
-  }
+:root{
+  --ink:#f5efe4; --ink-dim:rgba(245,239,228,.72); --chip:rgba(10,14,24,.42);
+  --mono:'JetBrains Mono',monospace; --disp:'Bricolage Grotesque',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:auto}
+body{background:#0b1220;font-family:var(--disp);color:var(--ink);-webkit-font-smoothing:antialiased}
+#spacer{height:1400vh}
+#scene{position:fixed;inset:0;width:100%;height:100%;display:block}
+#grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;opacity:.07;z-index:30;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+  animation:grain 700ms steps(4) infinite}
+@keyframes grain{0%{transform:translate(0,0)}25%{transform:translate(-2%,3%)}50%{transform:translate(3%,-2%)}75%{transform:translate(-3%,-3%)}100%{transform:translate(2%,2%)}}
+@media (prefers-reduced-motion:reduce){#grain{animation:none}}
+header{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;justify-content:space-between;align-items:center;padding:20px 28px;mix-blend-mode:normal}
+.brand{font-weight:800;font-size:17px;letter-spacing:.02em;color:var(--ink);text-decoration:none;text-shadow:0 1px 12px rgba(0,0,0,.35)}
+nav{display:flex;gap:22px;align-items:center}
+nav a{color:var(--ink-dim);text-decoration:none;font-size:13.5px;font-weight:500;letter-spacing:.02em;text-shadow:0 1px 10px rgba(0,0,0,.4);transition:color .25s}
+nav a:hover{color:var(--ink)}
+nav a.book{padding:8px 14px;border:1px solid rgba(245,239,228,.5);border-radius:999px;color:var(--ink)}
+nav a.book:hover{background:rgba(245,239,228,.12)}
+@media(max-width:640px){nav a:not(.book){display:none}}
+.panel{position:fixed;z-index:35;opacity:0;pointer-events:none;transition:none;max-width:640px}
+.panel.on{pointer-events:auto}
+.stop{font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim);display:inline-block;padding:6px 10px;background:var(--chip);border-radius:999px;backdrop-filter:blur(6px);margin-bottom:18px}
+h1{font-size:clamp(2.9rem,7vw,5.4rem);line-height:.98;font-weight:800;letter-spacing:-.02em;text-shadow:0 2px 30px rgba(0,0,0,.4)}
+h2{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.02;font-weight:800;letter-spacing:-.02em;text-shadow:0 2px 24px rgba(0,0,0,.4)}
+.sub{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--ink-dim);margin-top:18px;text-transform:uppercase}
+.body{margin-top:20px;font-size:clamp(1.05rem,1.6vw,1.3rem);line-height:1.55;font-weight:300;color:var(--ink);text-shadow:0 1px 16px rgba(0,0,0,.45);max-width:34em}
+.cta{display:inline-block;margin-top:26px;padding:14px 22px;border-radius:999px;background:var(--ink);color:#131a2a;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s, box-shadow .2s}
+.cta:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.link2{display:inline-block;margin-left:16px;color:var(--ink);font-size:14px;font-weight:500;text-decoration:none;border-bottom:1px solid rgba(245,239,228,.5);padding-bottom:2px}
+.panel.center{left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:min(92vw,760px)}
+.panel.center .body{margin-left:auto;margin-right:auto}
+.panel.left{left:7vw;top:50%;transform:translateY(-50%);width:min(88vw,640px)}
+.panel.right{right:7vw;top:50%;transform:translateY(-50%);width:min(88vw,560px);text-align:right}
+.panel.right .body{margin-left:auto}
+.scrollcue{position:fixed;left:50%;bottom:56px;transform:translateX(-50%);z-index:36;text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-dim)}
+.scrollcue .line{width:1px;height:44px;margin:10px auto 0;background:linear-gradient(var(--ink-dim),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}55%{transform:scaleY(1);transform-origin:top}56%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media (prefers-reduced-motion:reduce){.scrollcue .line{animation:none}}
+#dots{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:40;display:flex;flex-direction:row;gap:14px}
+#dots a{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink-dim);font-family:var(--mono);font-size:10px;letter-spacing:.18em;text-transform:uppercase}
+#dots a i{width:7px;height:7px;border-radius:50%;background:rgba(245,239,228,.35);transition:all .3s}
+#dots a.on i{background:var(--ink);box-shadow:0 0 12px rgba(245,239,228,.8)}
+#dots a.on{color:var(--ink)}
+#dots a span{display:none}
+@media(max-width:640px){#dots{gap:10px}}
+.vlabel{position:fixed;z-index:35;opacity:0;pointer-events:none;font-family:var(--mono);font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);background:var(--chip);backdrop-filter:blur(6px);padding:8px 12px;border-radius:8px;white-space:nowrap}
+.vlabel b{display:block;font-family:var(--disp);font-weight:700;font-size:15px;letter-spacing:.01em;text-transform:none;margin-top:3px}
+.partner-card{margin-top:22px;display:inline-flex;gap:16px;align-items:center;background:var(--chip);backdrop-filter:blur(10px);border:1px solid rgba(245,239,228,.16);padding:16px 20px;border-radius:16px;text-align:left}
+.avatar{width:52px;height:52px;border-radius:50%;background:linear-gradient(135deg,#e8b04b,#c0392b);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;color:#1a1206;flex:none}
+.partner-card .nm{font-weight:700;font-size:16.5px}
+.partner-card .rl{font-size:13px;color:var(--ink-dim);margin-top:2px}
+.partner-card .lk{margin-top:8px;font-size:13px}
+.partner-card .lk a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(245,239,228,.45);margin-right:14px}
+footer{position:fixed;left:0;right:0;bottom:0;z-index:38;display:flex;justify-content:space-between;align-items:center;padding:16px 28px;font-size:12.5px;color:var(--ink-dim);opacity:0;pointer-events:none;font-family:var(--mono);letter-spacing:.06em}
+footer.on{pointer-events:auto}
+footer a{color:var(--ink-dim);text-decoration:none;margin-left:18px}
+footer a:hover{color:var(--ink)}
+@media(max-width:640px){footer{font-size:11px;padding:14px 16px}}
 </style>
 </head>
 <body>
-
-<div class="grain"></div>
-
+<div id="spacer"></div>
+<canvas id="scene"></canvas>
+<div id="grain"></div>
 <header>
   <a class="brand" href="#top">Tristan Clinton</a>
   <nav>
-    <a href="#about">About</a>
-    <a href="#talk">Talk</a>
-    <a href="#partner">Partner</a>
+    <a href="#about" data-p="0.22">About</a>
+    <a href="#talk" data-p="0.43">Talk</a>
+    <a href="#partner" data-p="0.93">Partner</a>
     <a class="book" href="https://calendly.com/jimmyku/myventures">Book a time</a>
   </nav>
 </header>
 
-<div class="rail">
-  <a href="#top" data-sec="top"><span class="lbl">Golden Gate</span><i></i></a>
-  <a href="#about" data-sec="about"><span class="lbl">The Hills</span><i></i></a>
-  <a href="#talk" data-sec="talk"><span class="lbl">The Bay</span><i></i></a>
-  <a href="#valley" data-sec="valley"><span class="lbl">The Valley</span><i></i></a>
-  <a href="#partner" data-sec="partner"><span class="lbl">Nightfall</span><i></i></a>
+<div class="panel center" id="p-hero" data-a="0.000" data-b="0.105">
+  <span class="stop">Stop 01 · The Golden Gate</span>
+  <h1>Growth and<br>fundraising advisor</h1>
+  <div class="sub">San Francisco &nbsp;·&nbsp; clinton.vc</div>
 </div>
 
-<!-- ============ 01 / GOLDEN GATE SUNRISE ============ -->
-<section class="scene" id="top" style="background:linear-gradient(180deg,#ff6f61 0%,#ffb37b 45%,#ffe3b3 100%)">
-  <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#ff6f61"/><stop offset=".45" stop-color="#ffb37b"/><stop offset="1" stop-color="#ffe3b3"/>
-      </linearGradient>
-      <linearGradient id="water1" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#3a8fa3"/><stop offset="1" stop-color="#155e6e"/>
-      </linearGradient>
-      <radialGradient id="sun1" cx=".5" cy=".5" r=".5">
-        <stop offset="0" stop-color="#ffe9a8"/><stop offset=".6" stop-color="#ffd166"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
+<div class="panel left" id="p-about" data-a="0.155" data-b="0.31">
+  <span class="stop">Stop 02 · The Hills</span>
+  <h2>About</h2>
+  <p class="body">Former investment banker and private equity investor, exited founder and active angel investor. I also advise on fun projects.</p>
+  <a class="cta" href="https://www.linkedin.com/in/tristanclinton/">Full background on LinkedIn ↗</a>
+</div>
 
-    <g class="layer" data-speed="18">
-      <rect width="1600" height="640" fill="url(#sky1)"/>
-      <circle cx="1140" cy="420" r="220" fill="url(#sun1)" opacity=".8"/>
-      <circle cx="1140" cy="420" r="95" fill="#ffe9a8"/>
-      <g fill="#ffe3b3" opacity=".75">
-        <ellipse cx="300" cy="180" rx="150" ry="26"/><ellipse cx="420" cy="160" rx="100" ry="20"/>
-        <ellipse cx="1300" cy="140" rx="170" ry="24"/><ellipse cx="880" cy="110" rx="120" ry="18"/>
-      </g>
-      <g stroke="#7a3050" stroke-width="3" fill="none" opacity=".7">
-        <path d="M240 260 q10 -8 20 0 q10 -8 20 0"/>
-        <path d="M320 300 q8 -6 16 0 q8 -6 16 0"/>
-        <path d="M1420 230 q9 -7 18 0 q9 -7 18 0"/>
-      </g>
-    </g>
+<div class="panel left" id="p-talk" data-a="0.36" data-b="0.50">
+  <span class="stop">Stop 03 · The Bay</span>
+  <h2>Talk</h2>
+  <p class="body">If you want to talk about fundraising, growth, or anything else, book a time with me and my partner.</p>
+  <a class="cta" href="https://calendly.com/jimmyku/myventures">Book a time with me and my partner →</a>
+  <a class="link2" href="https://www.linkedin.com/in/tristanclinton/">LinkedIn ↗</a>
+</div>
 
-    <g class="layer" data-speed="34">
-      <!-- Marin headlands -->
-      <path d="M0 560 Q 180 480 380 520 T 760 540 L 760 640 L 0 640 Z" fill="#7a4a52"/>
-      <path d="M980 555 Q 1150 490 1360 525 T 1600 545 L 1600 640 L 980 640 Z" fill="#6b3f4c"/>
-    </g>
+<div class="panel center" id="p-valley" data-a="0.555" data-b="0.63">
+  <span class="stop">Stop 04 · Heading South</span>
+  <h2>Down to Silicon Valley</h2>
+</div>
 
-    <g class="layer" data-speed="52">
-      <rect y="600" width="1600" height="300" fill="url(#water1)"/>
-      <g stroke="#ffd166" stroke-width="4" opacity=".55" stroke-linecap="round">
-        <line x1="1060" y1="660" x2="1220" y2="660"/><line x1="1100" y1="700" x2="1180" y2="700"/>
-        <line x1="1080" y1="740" x2="1200" y2="740"/><line x1="1120" y1="780" x2="1160" y2="780"/>
-      </g>
-      <g stroke="#7fc8d4" stroke-width="3" opacity=".5" stroke-linecap="round">
-        <line x1="140" y1="680" x2="300" y2="680"/><line x1="420" y1="720" x2="560" y2="720"/>
-        <line x1="200" y1="780" x2="400" y2="780"/><line x1="700" y1="700" x2="860" y2="700"/>
-        <line x1="1320" y1="800" x2="1500" y2="800"/>
-      </g>
-      <!-- Golden Gate -->
-      <g fill="none" stroke="#d64533" transform="translate(0,90)">
-        <path d="M260 620 Q 520 420 780 620" stroke-width="10"/>
-        <path d="M780 620 Q 1040 430 1300 620" stroke-width="10"/>
-        <g stroke-width="2.5" opacity=".85">
-          <line x1="320" y1="588" x2="320" y2="620"/><line x1="380" y1="556" x2="380" y2="620"/>
-          <line x1="440" y1="528" x2="440" y2="620"/><line x1="600" y1="528" x2="600" y2="620"/>
-          <line x1="660" y1="556" x2="660" y2="620"/><line x1="720" y1="588" x2="720" y2="620"/>
-          <line x1="840" y1="588" x2="840" y2="620"/><line x1="900" y1="556" x2="900" y2="620"/>
-          <line x1="960" y1="528" x2="960" y2="620"/><line x1="1120" y1="528" x2="1120" y2="620"/>
-          <line x1="1180" y1="556" x2="1180" y2="620"/><line x1="1240" y1="588" x2="1240" y2="620"/>
-        </g>
-        <line x1="240" y1="620" x2="1320" y2="620" stroke-width="14"/>
-      </g>
-      <g fill="#d64533" transform="translate(0,90)">
-        <!-- tower 1 -->
-        <rect x="498" y="380" width="22" height="260"/><rect x="544" y="380" width="22" height="260"/>
-        <rect x="492" y="420" width="80" height="14"/><rect x="492" y="500" width="80" height="14"/>
-        <!-- tower 2 -->
-        <rect x="1018" y="392" width="22" height="248"/><rect x="1064" y="392" width="22" height="248"/>
-        <rect x="1012" y="430" width="80" height="14"/><rect x="1012" y="505" width="80" height="14"/>
-      </g>
-    </g>
+<div class="vlabel" id="v-apple"  data-a="0.640" data-b="0.700" style="left:16%;top:62%">Cupertino<b>Apple Park</b></div>
+<div class="vlabel" id="v-google" data-a="0.710" data-b="0.768" style="right:14%;top:38%">Mountain View<b>Googleplex</b></div>
+<div class="vlabel" id="v-stanford" data-a="0.778" data-b="0.836" style="left:18%;top:60%">Palo Alto<b>Stanford</b></div>
+<div class="vlabel" id="v-chm" data-a="0.846" data-b="0.895" style="right:16%;top:44%">Mountain View<b>Computer History Museum</b></div>
 
-    <g class="layer" data-speed="80">
-      <!-- foreground shore -->
-      <path d="M0 900 L 0 830 Q 160 790 320 835 Q 480 870 640 845 Q 860 815 1050 850 Q 1300 890 1600 840 L 1600 900 Z" fill="#3a2036"/>
-      <g stroke="#2c1830" stroke-width="10" stroke-linecap="round" fill="none">
-        <path d="M180 835 q-6 -60 24 -86"/><path d="M204 749 q30 -6 44 12"/><path d="M204 760 q-26 -2 -38 14"/>
-      </g>
-      <g stroke="#2c1830" stroke-width="8" stroke-linecap="round" fill="none">
-        <path d="M1420 852 q4 -52 34 -72"/><path d="M1454 780 q26 -4 38 12"/>
-      </g>
-    </g>
-  </svg>
-
-  <div class="content">
-    <span class="kicker" style="color:#4d2f54">Stop 01 · The Golden Gate</span>
-    <h1 class="hero">Growth and<br><em>fundraising advisor</em></h1>
-    <div class="hero-sub">San Francisco &nbsp;·&nbsp; clinton.vc</div>
-  </div>
-  <div class="scroll-cue">Scroll</div>
-</section>
-
-<!-- ============ 02 / THE HILLS (ABOUT) ============ -->
-<section class="scene" id="about" style="background:linear-gradient(180deg,#79c7e8,#cfeef9)">
-  <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#79c7e8"/><stop offset="1" stop-color="#e3f5fb"/>
-      </linearGradient>
-    </defs>
-    <g class="layer" data-speed="16">
-      <rect width="1600" height="620" fill="url(#sky2)"/>
-      <g fill="#ffffff" opacity=".85">
-        <ellipse cx="240" cy="150" rx="130" ry="24"/><ellipse cx="360" cy="130" rx="90" ry="18"/>
-        <ellipse cx="1150" cy="110" rx="150" ry="22"/><ellipse cx="780" cy="190" rx="100" ry="16"/>
-      </g>
-      <!-- Transamerica -->
-      <g>
-        <polygon points="1235,540 1285,220 1335,540" fill="#efe8da"/>
-        <polygon points="1285,220 1335,540 1362,540 1300,220" fill="#d9cfbd"/>
-        <rect x="1278" y="180" width="14" height="50" fill="#d9cfbd"/>
-      </g>
-      <!-- Sutro Tower -->
-      <g stroke="#d94f3d" stroke-width="7" fill="none" stroke-linecap="round">
-        <path d="M300 520 L 340 260 L 380 520"/><path d="M340 260 L 340 520"/>
-        <line x1="312" y1="430" x2="368" y2="430"/><line x1="322" y1="360" x2="358" y2="360"/>
-      </g>
-    </g>
-    <g class="layer" data-speed="36">
-      <path d="M0 620 Q 260 480 560 560 T 1120 585 Q 1400 545 1600 600 L 1600 900 L 0 900 Z" fill="#79b473"/>
-      <path d="M0 700 Q 340 580 720 660 T 1600 690 L 1600 900 L 0 900 Z" fill="#4e9a51"/>
-    </g>
-    <g class="layer" data-speed="58">
-      <path d="M0 800 Q 400 690 820 750 T 1600 780 L 1600 900 L 0 900 Z" fill="#3d8b62"/>
-      <!-- Painted Ladies -->
-      <g>
-        <g transform="translate(150,600)">
-          <rect x="0" y="40" width="96" height="130" fill="#f4a6b8"/><polygon points="-8,40 48,-6 104,40" fill="#d67f97"/>
-          <rect x="36" y="100" width="24" height="70" fill="#fff8ec"/><rect x="12" y="60" width="20" height="24" fill="#fff8ec"/><rect x="64" y="60" width="20" height="24" fill="#fff8ec"/>
-        </g>
-        <g transform="translate(258,585)">
-          <rect x="0" y="40" width="96" height="145" fill="#a8d5ba"/><polygon points="-8,40 48,-6 104,40" fill="#79b392"/>
-          <rect x="36" y="110" width="24" height="75" fill="#fff8ec"/><rect x="12" y="62" width="20" height="24" fill="#fff8ec"/><rect x="64" y="62" width="20" height="24" fill="#fff8ec"/>
-        </g>
-        <g transform="translate(366,592)">
-          <rect x="0" y="40" width="96" height="138" fill="#f2d388"/><polygon points="-8,40 48,-6 104,40" fill="#d9ae5a"/>
-          <rect x="36" y="106" width="24" height="72" fill="#fff8ec"/><rect x="12" y="60" width="20" height="24" fill="#fff8ec"/><rect x="64" y="60" width="20" height="24" fill="#fff8ec"/>
-        </g>
-        <g transform="translate(474,584)">
-          <rect x="0" y="40" width="96" height="146" fill="#c3aed6"/><polygon points="-8,40 48,-6 104,40" fill="#9d80b8"/>
-          <rect x="36" y="112" width="24" height="74" fill="#fff8ec"/><rect x="12" y="62" width="20" height="24" fill="#fff8ec"/><rect x="64" y="62" width="20" height="24" fill="#fff8ec"/>
-        </g>
-        <g transform="translate(582,596)">
-          <rect x="0" y="40" width="96" height="134" fill="#7fc8bc"/><polygon points="-8,40 48,-6 104,40" fill="#5aa398"/>
-          <rect x="36" y="102" width="24" height="72" fill="#fff8ec"/><rect x="12" y="60" width="20" height="24" fill="#fff8ec"/><rect x="64" y="60" width="20" height="24" fill="#fff8ec"/>
-        </g>
-      </g>
-      <!-- tiny cable car on the slope -->
-      <g transform="translate(1120,742) rotate(-6)">
-        <rect width="86" height="44" rx="8" fill="#b5443a"/>
-        <rect x="8" y="10" width="16" height="18" fill="#ffe9a8"/><rect x="34" y="10" width="16" height="18" fill="#ffe9a8"/><rect x="60" y="10" width="16" height="18" fill="#ffe9a8"/>
-        <circle cx="20" cy="48" r="7" fill="#33203b"/><circle cx="66" cy="48" r="7" fill="#33203b"/>
-      </g>
-    </g>
-  </svg>
-
-  <div class="content">
-    <div class="card">
-      <span class="stop-tag">Stop 02 · The Hills — Alamo Square to Twin Peaks</span>
-      <h2>About</h2>
-      <p>Former investment banker and private equity investor, exited founder and active angel investor. I also advise on fun projects.</p>
-      <div class="actions">
-        <a class="btn" href="https://www.linkedin.com/in/tristanclinton/">Full background on LinkedIn ↗</a>
-      </div>
+<div class="panel left" id="p-partner" data-a="0.905" data-b="0.975">
+  <span class="stop">Stop 05 · Nightfall on the Bay</span>
+  <h2>Partner</h2>
+  <div class="partner-card">
+    <div class="avatar">JK</div>
+    <div>
+      <div class="nm">Jimmy Ku</div>
+      <div class="rl">Founder, My Ventures</div>
+      <div class="lk"><a href="https://jimmyku.com">jimmyku.com ↗</a><a href="https://www.linkedin.com/in/jimmyku/">LinkedIn ↗</a></div>
     </div>
   </div>
-</section>
+</div>
 
-<!-- ============ 03 / THE BAY AT DUSK (TALK) ============ -->
-<section class="scene" id="talk" style="background:linear-gradient(180deg,#23235f,#8e3b72 55%,#e2703a 80%,#f7b267)">
-  <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="sky3" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#23235f"/><stop offset=".5" stop-color="#8e3b72"/><stop offset=".78" stop-color="#e2703a"/><stop offset="1" stop-color="#f7b267"/>
-      </linearGradient>
-      <linearGradient id="water3" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#3a2a5e"/><stop offset="1" stop-color="#171f4d"/>
-      </linearGradient>
-    </defs>
-    <g class="layer" data-speed="16">
-      <rect width="1600" height="620" fill="url(#sky3)"/>
-      <g fill="#ffe9a8">
-        <circle cx="140" cy="90" r="2.4"/><circle cx="320" cy="60" r="1.8"/><circle cx="520" cy="120" r="2.2"/>
-        <circle cx="760" cy="70" r="1.6"/><circle cx="980" cy="110" r="2.4"/><circle cx="1180" cy="60" r="1.8"/>
-        <circle cx="1380" cy="100" r="2.2"/><circle cx="1540" cy="70" r="1.6"/><circle cx="640" cy="160" r="1.5"/>
-      </g>
-      <circle cx="420" cy="470" r="60" fill="#f7b267" opacity=".9"/>
-    </g>
-    <g class="layer" data-speed="30">
-      <!-- Alcatraz -->
-      <g>
-        <path d="M1180 560 Q 1260 510 1350 555 L 1360 585 L 1170 585 Z" fill="#2a1b45"/>
-        <rect x="1252" y="480" width="14" height="80" fill="#2a1b45"/>
-        <polygon points="1259,470 1266,480 1252,480" fill="#2a1b45"/>
-        <path d="M1266 490 L 1420 460 L 1420 472 Z" fill="#ffd166" opacity=".35"/>
-      </g>
-      <!-- Bay Bridge silhouette -->
-      <g stroke="#1a1430" fill="none">
-        <path d="M60 585 Q 260 470 460 585" stroke-width="7"/>
-        <path d="M460 585 Q 660 470 860 585" stroke-width="7"/>
-        <line x1="40" y1="585" x2="900" y2="585" stroke-width="9"/>
-        <g stroke-width="4">
-          <line x1="246" y1="470" x2="246" y2="585"/><line x1="262" y1="470" x2="262" y2="585"/>
-          <line x1="646" y1="470" x2="646" y2="585"/><line x1="662" y1="470" x2="662" y2="585"/>
-        </g>
-      </g>
-      <g fill="#ffd166">
-        <circle cx="90" cy="575" r="2.5"/><circle cx="140" cy="562" r="2.5"/><circle cx="190" cy="551" r="2.5"/>
-        <circle cx="340" cy="551" r="2.5"/><circle cx="390" cy="562" r="2.5"/><circle cx="430" cy="573" r="2.5"/>
-        <circle cx="500" cy="573" r="2.5"/><circle cx="550" cy="562" r="2.5"/><circle cx="600" cy="551" r="2.5"/>
-        <circle cx="740" cy="551" r="2.5"/><circle cx="790" cy="562" r="2.5"/><circle cx="830" cy="573" r="2.5"/>
-      </g>
-    </g>
-    <g class="layer" data-speed="54">
-      <rect y="600" width="1600" height="300" fill="url(#water3)"/>
-      <g stroke="#f7b267" stroke-width="4" opacity=".5" stroke-linecap="round">
-        <line x1="360" y1="650" x2="500" y2="650"/><line x1="390" y1="690" x2="470" y2="690"/>
-        <line x1="200" y1="730" x2="420" y2="730"/><line x1="1100" y1="680" x2="1300" y2="680"/>
-      </g>
-      <g stroke="#5b4a8a" stroke-width="3" opacity=".6" stroke-linecap="round">
-        <line x1="700" y1="700" x2="900" y2="700"/><line x1="140" y1="790" x2="380" y2="790"/>
-        <line x1="900" y1="760" x2="1140" y2="760"/><line x1="1240" y1="810" x2="1480" y2="810"/>
-      </g>
-      <!-- ferry -->
-      <g transform="translate(950,640)">
-        <path d="M0 20 L 130 20 L 118 44 L 12 44 Z" fill="#241a45"/>
-        <rect x="22" y="0" width="86" height="22" rx="4" fill="#2a1b45"/>
-        <g fill="#ffd166"><rect x="30" y="6" width="10" height="8"/><rect x="48" y="6" width="10" height="8"/><rect x="66" y="6" width="10" height="8"/><rect x="84" y="6" width="10" height="8"/></g>
-      </g>
-    </g>
-    <g class="layer" data-speed="78">
-      <path d="M0 900 L 0 860 Q 300 830 640 862 Q 1000 892 1600 855 L 1600 900 Z" fill="#120c26"/>
-    </g>
-  </svg>
-
-  <div class="content">
-    <div class="card">
-      <span class="stop-tag">Stop 03 · The Bay — Bridge to Alcatraz</span>
-      <h2>Talk</h2>
-      <p>If you want to talk about fundraising, growth, or anything else, book a time with me and my partner.</p>
-      <div class="actions">
-        <a class="btn" href="https://calendly.com/jimmyku/myventures">Book a time with me and my partner →</a>
-        <a class="txtlink" href="https://www.linkedin.com/in/tristanclinton/">LinkedIn ↗</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 04 / THE VALLEY STRIP ============ -->
-<section class="valley" id="valley">
-  <div class="content">
-    <span class="kicker" style="color:#3e6b3a;justify-content:center;display:flex">Stop 04 · Heading South</span>
-    <h2>Down to Silicon Valley</h2>
-    <div class="valley-grid">
-      <div class="stop">
-        <svg viewBox="0 0 400 260" aria-hidden="true">
-          <rect width="400" height="170" fill="#bfe8f7"/>
-          <ellipse cx="200" cy="200" rx="220" ry="70" fill="#8bc34a"/>
-          <ellipse cx="200" cy="185" rx="120" ry="42" fill="#e8ecef"/>
-          <ellipse cx="200" cy="185" rx="82" ry="27" fill="#7cb342"/>
-          <ellipse cx="200" cy="185" rx="82" ry="27" fill="none" stroke="#c8ced2" stroke-width="4"/>
-          <ellipse cx="200" cy="185" rx="120" ry="42" fill="none" stroke="#d5dade" stroke-width="5"/>
-          <g fill="#558b2f"><circle cx="60" cy="215" r="12"/><circle cx="110" cy="232" r="9"/><circle cx="320" cy="222" r="11"/><circle cx="280" cy="238" r="8"/><circle cx="40" cy="238" r="8"/></g>
-          <circle cx="330" cy="50" r="26" fill="#ffd166"/>
-        </svg>
-        <div class="cap">Apple Park · Cupertino</div>
-      </div>
-      <div class="stop">
-        <svg viewBox="0 0 400 260" aria-hidden="true">
-          <rect width="400" height="170" fill="#cfeeff"/>
-          <rect y="170" width="400" height="90" fill="#9ccc65"/>
-          <g>
-            <rect x="60" y="110" width="90" height="60" rx="6" fill="#4285f4"/>
-            <rect x="160" y="90" width="90" height="80" rx="6" fill="#ea4335"/>
-            <rect x="260" y="115" width="90" height="55" rx="6" fill="#fbbc05"/>
-            <g fill="#fff8ec" opacity=".9">
-              <rect x="72" y="122" width="16" height="14"/><rect x="96" y="122" width="16" height="14"/><rect x="120" y="122" width="16" height="14"/>
-              <rect x="172" y="104" width="16" height="14"/><rect x="196" y="104" width="16" height="14"/><rect x="220" y="104" width="16" height="14"/>
-              <rect x="172" y="126" width="16" height="14"/><rect x="196" y="126" width="16" height="14"/>
-              <rect x="272" y="126" width="16" height="14"/><rect x="296" y="126" width="16" height="14"/><rect x="320" y="126" width="16" height="14"/>
-            </g>
-          </g>
-          <!-- gbike -->
-          <g stroke-linecap="round" fill="none" stroke-width="5">
-            <circle cx="120" cy="222" r="16" stroke="#4285f4"/><circle cx="176" cy="222" r="16" stroke="#ea4335"/>
-            <path d="M120 222 L 144 192 L 168 192 M144 192 L 176 222 M136 222 L 160 192" stroke="#fbbc05"/>
-          </g>
-          <g fill="#558b2f"><circle cx="36" cy="180" r="14"/><circle cx="370" cy="186" r="12"/><circle cx="340" cy="196" r="9"/></g>
-        </svg>
-        <div class="cap">Googleplex · Mountain View</div>
-      </div>
-      <div class="stop">
-        <svg viewBox="0 0 400 260" aria-hidden="true">
-          <rect width="400" height="170" fill="#ffe8c2"/>
-          <ellipse cx="200" cy="230" rx="230" ry="60" fill="#c9dba0"/>
-          <!-- Hoover Tower -->
-          <g>
-            <rect x="176" y="80" width="48" height="120" fill="#d9b382"/>
-            <rect x="168" y="60" width="64" height="24" fill="#b5482f"/>
-            <polygon points="168,60 200,34 232,60" fill="#b5482f"/>
-            <rect x="192" y="96" width="16" height="26" fill="#8a6a45"/>
-            <rect x="192" y="140" width="16" height="26" fill="#8a6a45"/>
-          </g>
-          <!-- arcade arches -->
-          <g fill="#d9b382">
-            <rect x="40" y="150" width="120" height="50"/>
-            <rect x="240" y="150" width="120" height="50"/>
-          </g>
-          <g fill="#fff8ec">
-            <path d="M55 200 v-22 a12 12 0 0 1 24 0 v22 Z"/><path d="M90 200 v-22 a12 12 0 0 1 24 0 v22 Z"/><path d="M125 200 v-22 a12 12 0 0 1 24 0 v22 Z"/>
-            <path d="M255 200 v-22 a12 12 0 0 1 24 0 v22 Z"/><path d="M290 200 v-22 a12 12 0 0 1 24 0 v22 Z"/><path d="M325 200 v-22 a12 12 0 0 1 24 0 v22 Z"/>
-          </g>
-          <rect x="40" y="138" width="120" height="12" fill="#b5482f"/><rect x="240" y="138" width="120" height="12" fill="#b5482f"/>
-          <!-- palms -->
-          <g stroke="#3e6b3a" stroke-width="6" fill="none" stroke-linecap="round">
-            <path d="M96 150 q-4 -44 8 -66"/><path d="M104 84 q-24 -10 -40 4 M104 84 q24 -12 40 2 M104 84 q-2 -22 12 -32"/>
-            <path d="M312 150 q4 -44 -8 -66"/><path d="M304 84 q24 -10 40 4 M304 84 q-24 -12 -40 2 M304 84 q2 -22 -12 -32"/>
-          </g>
-          <circle cx="66" cy="52" r="24" fill="#ffd166"/>
-        </svg>
-        <div class="cap">Stanford · Palo Alto</div>
-      </div>
-      <div class="stop">
-        <svg viewBox="0 0 400 260" aria-hidden="true">
-          <rect width="400" height="170" fill="#dfe9f5"/>
-          <rect y="170" width="400" height="90" fill="#a5b8a0"/>
-          <rect x="70" y="90" width="260" height="90" rx="6" fill="#b0bec5"/>
-          <rect x="70" y="90" width="260" height="34" rx="6" fill="#37474f"/>
-          <g fill="#ffd166"><rect x="88" y="100" width="22" height="14"/><rect x="120" y="100" width="22" height="14"/><rect x="152" y="100" width="22" height="14"/><rect x="184" y="100" width="22" height="14"/><rect x="216" y="100" width="22" height="14"/><rect x="248" y="100" width="22" height="14"/><rect x="280" y="100" width="22" height="14"/></g>
-          <g fill="#78909c"><rect x="88" y="136" width="34" height="44"/><rect x="140" y="136" width="34" height="44"/><rect x="226" y="136" width="34" height="44"/><rect x="278" y="136" width="34" height="44"/></g>
-          <rect x="186" y="146" width="28" height="34" fill="#33203b"/>
-          <g stroke="#e4572e" stroke-width="4" fill="none"><path d="M340 60 h30 v22 h-30 z M352 82 v18"/></g>
-          <g fill="#558b2f"><circle cx="44" cy="186" r="13"/><circle cx="362" cy="192" r="12"/></g>
-        </svg>
-        <div class="cap">Computer History Museum</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 05 / NIGHTFALL (PARTNER) ============ -->
-<section class="scene" id="partner" style="background:linear-gradient(180deg,#0b1026,#1c2a4a)">
-  <svg class="art" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-    <defs>
-      <linearGradient id="sky5" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#0b1026"/><stop offset="1" stop-color="#24345e"/>
-      </linearGradient>
-      <linearGradient id="water5" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="#14203f"/><stop offset="1" stop-color="#0a0f22"/>
-      </linearGradient>
-      <radialGradient id="moon5" cx=".5" cy=".5" r=".5">
-        <stop offset="0" stop-color="#fff3c4"/><stop offset=".55" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/>
-      </radialGradient>
-    </defs>
-    <g class="layer" data-speed="14">
-      <rect width="1600" height="620" fill="url(#sky5)"/>
-      <circle cx="1250" cy="180" r="190" fill="url(#moon5)" opacity=".7"/>
-      <circle cx="1250" cy="180" r="78" fill="#fff3c4"/>
-      <circle cx="1224" cy="162" r="12" fill="#f2dfa0"/><circle cx="1276" cy="200" r="8" fill="#f2dfa0"/>
-      <g fill="#cfd8ff">
-        <circle cx="120" cy="90" r="2"/><circle cx="300" cy="150" r="1.5"/><circle cx="480" cy="70" r="2.2"/><circle cx="660" cy="130" r="1.5"/>
-        <circle cx="840" cy="80" r="2"/><circle cx="1020" cy="140" r="1.6"/><circle cx="1450" cy="90" r="2"/><circle cx="1560" cy="170" r="1.5"/>
-        <circle cx="220" cy="220" r="1.5"/><circle cx="900" cy="220" r="1.8"/><circle cx="560" cy="200" r="1.4"/>
-      </g>
-    </g>
-    <g class="layer" data-speed="32">
-      <path d="M0 580 Q 220 500 460 545 T 900 555 L 900 640 L 0 640 Z" fill="#1a1430"/>
-      <!-- Golden Gate silhouette -->
-      <g stroke="#241a33" fill="none">
-        <path d="M300 620 Q 540 440 780 620" stroke-width="9"/>
-        <path d="M780 620 Q 1020 450 1260 620" stroke-width="9"/>
-        <line x1="280" y1="620" x2="1300" y2="620" stroke-width="12"/>
-      </g>
-      <g fill="#241a33">
-        <rect x="518" y="420" width="20" height="220"/><rect x="560" y="420" width="20" height="220"/>
-        <rect x="1000" y="430" width="20" height="210"/><rect x="1042" y="430" width="20" height="210"/>
-        <rect x="512" y="455" width="72" height="12"/><rect x="994" y="465" width="72" height="12"/>
-      </g>
-      <g fill="#ffd166">
-        <circle cx="340" cy="612" r="2.6"/><circle cx="420" cy="600" r="2.6"/><circle cx="700" cy="600" r="2.6"/><circle cx="760" cy="612" r="2.6"/>
-        <circle cx="840" cy="610" r="2.6"/><circle cx="940" cy="600" r="2.6"/><circle cx="1140" cy="600" r="2.6"/><circle cx="1220" cy="612" r="2.6"/>
-      </g>
-    </g>
-    <g class="layer" data-speed="52">
-      <rect y="620" width="1600" height="280" fill="url(#water5)"/>
-      <g stroke="#ffe9a8" stroke-width="4" opacity=".4" stroke-linecap="round">
-        <line x1="1180" y1="660" x2="1330" y2="660"/><line x1="1210" y1="700" x2="1300" y2="700"/><line x1="1190" y1="740" x2="1320" y2="740"/><line x1="1230" y1="780" x2="1280" y2="780"/>
-      </g>
-      <g stroke="#3d5a8a" stroke-width="3" opacity=".55" stroke-linecap="round">
-        <line x1="160" y1="690" x2="360" y2="690"/><line x1="520" y1="730" x2="760" y2="730"/><line x1="240" y1="800" x2="520" y2="800"/><line x1="900" y1="820" x2="1180" y2="820"/>
-      </g>
-    </g>
-    <g class="layer" data-speed="76">
-      <path d="M0 900 L 0 845 Q 340 810 720 848 Q 1120 882 1600 842 L 1600 900 Z" fill="#080b1c"/>
-    </g>
-  </svg>
-
-  <div class="content">
-    <div class="card partner-card-wrap" style="max-width:640px">
-      <span class="stop-tag">Stop 05 · Nightfall on the Bay</span>
-      <div class="partner-card">
-        <div class="avatar">JK</div>
-        <div>
-          <span class="stop-tag" style="margin-bottom:6px">Partner</span>
-          <h2 style="margin-bottom:2px">Jimmy Ku</h2>
-          <div class="role">Founder, My Ventures</div>
-          <div class="actions">
-            <a class="txtlink" href="https://jimmyku.com/">jimmyku.com ↗</a>
-            <a class="txtlink" href="https://www.linkedin.com/in/jimmyku/">LinkedIn ↗</a>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<footer>
-  © 2026 Tristan Clinton · clinton.vc
-  <div class="fl">
-    <a href="https://www.linkedin.com/in/tristanclinton/">LinkedIn</a>
-    <a href="https://calendly.com/jimmyku/myventures">Book a time</a>
-  </div>
+<footer id="foot">
+  <span>© 2026 Tristan Clinton · clinton.vc</span>
+  <span><a href="https://www.linkedin.com/in/tristanclinton/">LinkedIn</a><a href="https://calendly.com/jimmyku/myventures">Book a time</a></span>
 </footer>
 
+<div class="scrollcue" id="cue">Scroll<div class="line"></div></div>
+<div id="dots">
+  <a href="#" data-p="0.02" class="on"><span>Golden Gate</span><i></i></a>
+  <a href="#" data-p="0.22"><span>The Hills</span><i></i></a>
+  <a href="#" data-p="0.43"><span>The Bay</span><i></i></a>
+  <a href="#" data-p="0.58"><span>The Valley</span><i></i></a>
+  <a href="#" data-p="0.82"><span>Stanford</span><i></i></a>
+  <a href="#" data-p="0.94"><span>Nightfall</span><i></i></a>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
-  var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+"use strict";
+var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var canvas = document.getElementById('scene');
+var renderer = new THREE.WebGLRenderer({canvas:canvas, antialias:true});
+renderer.setPixelRatio(Math.min(window.devicePixelRatio||1, 2));
+var scene = new THREE.Scene();
+var camera = new THREE.PerspectiveCamera(58, 1, 0.5, 9000);
+scene.fog = new THREE.FogExp2(0xcfd6dd, 0.0021);
 
-  // --- parallax layers ---
-  var layers = [];
-  document.querySelectorAll('.scene').forEach(function(sec){
-    sec.querySelectorAll('.layer').forEach(function(l){
-      layers.push({sec:sec, el:l, sp:parseFloat(l.dataset.speed||'30')});
-    });
+/* ---------- sky dome ---------- */
+var skyUni = {
+  topColor:{value:new THREE.Color(0x9fb4c8)}, midColor:{value:new THREE.Color(0xcfd6dd)},
+  botColor:{value:new THREE.Color(0xdfe3e6)}, sunDir:{value:new THREE.Vector3(0.4,0.06,-0.9).normalize()},
+  sunColor:{value:new THREE.Color(0xfff2d8)}, sunI:{value:0.0}
+};
+var sky = new THREE.Mesh(new THREE.SphereGeometry(7000, 32, 20), new THREE.ShaderMaterial({
+  side: THREE.BackSide, depthWrite:false, fog:false, uniforms: skyUni,
+  vertexShader:"varying vec3 vDir; void main(){ vDir = position; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.0); }",
+  fragmentShader:"uniform vec3 topColor,midColor,botColor,sunColor; uniform vec3 sunDir; uniform float sunI; varying vec3 vDir;\
+    void main(){ vec3 d = normalize(vDir); float h = d.y;\
+    vec3 col = mix(botColor, midColor, smoothstep(-0.08,0.12,h));\
+    col = mix(col, topColor, smoothstep(0.12,0.55,h));\
+    float s = max(dot(d, normalize(sunDir)), 0.0);\
+    col += sunColor * (pow(s,600.0)*1.6 + pow(s,18.0)*0.28) * sunI;\
+    gl_FragColor = vec4(col,1.0); }"
+}));
+scene.add(sky);
+
+/* ---------- lights ---------- */
+var hemi = new THREE.HemisphereLight(0xcfd6dd, 0x8a8f7a, 0.9); scene.add(hemi);
+var sun = new THREE.DirectionalLight(0xfff2d8, 0.0); scene.add(sun); scene.add(sun.target);
+var bounce = new THREE.DirectionalLight(0xffd9b0, 0.3); bounce.position.set(700,350,500); scene.add(bounce); scene.add(bounce.target);
+var amb = new THREE.AmbientLight(0xffffff, 0.25); scene.add(amb);
+
+/* ---------- water ---------- */
+var waterGeo = new THREE.PlaneGeometry(9000, 9000, 56, 56);
+waterGeo.rotateX(-Math.PI/2);
+var wpos = waterGeo.attributes.position;
+var wbase = new Float32Array(wpos.array);
+var water = new THREE.Mesh(waterGeo, new THREE.MeshPhongMaterial({color:0x39647f, specular:0xbfd4e0, shininess:120, flatShading:false}));
+scene.add(water);
+
+/* ---------- land (hills) ---------- */
+function gauss(x,z,cx,cz,r,amp){var dx=x-cx,dz=z-cz;return amp*Math.exp(-(dx*dx+dz*dz)/(2*r*r));}
+function sstep(a,b,x){ var t=Math.max(0,Math.min(1,(x-a)/(b-a))); return t*t*(3-2*t); }
+function rectDist(x,z,x0,x1,z0,z1){ var dx=Math.max(x0-x,0,x-x1), dz=Math.max(z0-z,0,z-z1); return Math.sqrt(dx*dx+dz*dz); }
+function patch(x,z,cx,cz,r,amp,soft){ return amp*(1-sstep(r-soft,r,rectDist(x,z,cx-Math.abs(cx)*0,cx,cz,cz)+Math.hypot(x-cx,z-cz)*0)) ; }
+function hillH(x,z){
+  var h = 0;
+  h += gauss(x,z,-450,420,260,170); h += gauss(x,z,-800,650,320,220); h += gauss(x,z,-250,600,200,120); // Marin headlands
+  h += gauss(x,z,260,-720,180,150);  h += gauss(x,z,420,-500,220,90);  // Twin Peaks + SF hills
+  h += gauss(x,z,950,-500,300,190);  h += gauss(x,z,1050,-1500,350,230); // East bay hills
+  h += gauss(x,z,-800,-1600,400,260); h += gauss(x,z,-950,-2200,380,240); // Santa Cruz mtns
+  h += gauss(x,z,300,-2900,500,150); h += gauss(x,z,-400,-3000,460,130); // far south rim
+  var bay = sstep(0, 320, rectDist(x,z,-500,800,-1400,300)); /* 0 inside bay, 1 outside */
+  h *= bay;
+  h += gauss(x,z,150,-350,60,26);    // Alcatraz
+  h += gauss(x,z,420,-720,110,70);   // Angel Island
+  /* flat land plates under city and campuses */
+  var dCity = Math.hypot(x-250,z+560);  h = Math.max(h, 4.5*(1-sstep(300,390,dCity)));
+  var dAppl = Math.hypot(x+120,z+1520); h = Math.max(h, 5.0*(1-sstep(230,320,dAppl)));
+  var dGoog = Math.hypot(x-200,z+1840); h = Math.max(h, 5.0*(1-sstep(170,250,dGoog)));
+  var dStan = Math.hypot(x+100,z+2200); h = Math.max(h, 5.0*(1-sstep(230,320,dStan)));
+  var dChm  = Math.hypot(x-220,z+2480); h = Math.max(h, 5.0*(1-sstep(140,220,dChm)));
+  return h;
+}
+var landGeo = new THREE.PlaneGeometry(7000, 7000, 110, 110); landGeo.rotateX(-Math.PI/2);
+var lp = landGeo.attributes.position; var lcolors = new Float32Array(lp.count*3);
+var cGrass = new THREE.Color(0x5d7a4a), cDry = new THREE.Color(0x9a8a5a), cRock = new THREE.Color(0x7a7268), cSand = new THREE.Color(0x9a9078);
+for(var i=0;i<lp.count;i++){
+  var x = lp.getX(i), z = lp.getZ(i); var h = hillH(x,z);
+  lp.setY(i, h - 2);
+  var t = Math.min(1, h/180); var c = cSand.clone().lerp(cGrass, Math.min(1,h/70));
+  if(h>90) c.lerp(cDry, (h-90)/120); if(h>170) c.lerp(cRock, Math.min(1,(h-170)/80));
+  lcolors[i*3]=c.r; lcolors[i*3+1]=c.g; lcolors[i*3+2]=c.b;
+}
+landGeo.setAttribute('color', new THREE.BufferAttribute(lcolors,3));
+landGeo.computeVertexNormals();
+scene.add(new THREE.Mesh(landGeo, new THREE.MeshLambertMaterial({vertexColors:true})));
+
+/* ---------- helpers ---------- */
+function box(w,h,d,color,x,y,z,ry){var m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d), new THREE.MeshLambertMaterial({color:color})); m.position.set(x,y,z); if(ry)m.rotation.y=ry; scene.add(m); return m;}
+function plate(w,d,color,x,z,y){return box(w,y||4,d,color,x,(y||4)/2-0.5,z);}
+
+/* ---------- Golden Gate ---------- */
+var GG = new THREE.Group(); var orange = 0xb23a26, orangeD = 0x8e2d1d;
+var deckY = 30, span = 720, towerX = 210;
+var deck = new THREE.Mesh(new THREE.BoxGeometry(span, 6, 26), new THREE.MeshLambertMaterial({color:orangeD}));
+deck.position.set(0, deckY, 0); GG.add(deck);
+[-towerX, towerX].forEach(function(tx){
+  [-9,9].forEach(function(tz){
+    var leg = new THREE.Mesh(new THREE.BoxGeometry(12, 240, 12), new THREE.MeshLambertMaterial({color:orange}));
+    leg.position.set(tx, 120, tz); GG.add(leg);
   });
-  function parallax(){
-    var vh = window.innerHeight;
-    layers.forEach(function(o){
-      var r = o.sec.getBoundingClientRect();
-      if(r.bottom < -100 || r.top > vh+100) return;
-      var prog = (r.top + r.height/2 - vh/2) / vh; // -ish..+ish
-      o.el.style.transform = 'translateY(' + (-prog * o.sp).toFixed(1) + 'px)';
-    });
+  [70, 130, 190].forEach(function(ty){
+    var beam = new THREE.Mesh(new THREE.BoxGeometry(14, 10, 30), new THREE.MeshLambertMaterial({color:orange}));
+    beam.position.set(tx, ty, 0); GG.add(beam);
+  });
+});
+function cable(x0,y0,x1,y1,sag,z){
+  var pts=[]; for(var i=0;i<=24;i++){var t=i/24; var x=x0+(x1-x0)*t; var y=y0+(y1-y0)*t - sag*Math.sin(Math.PI*t); pts.push(new THREE.Vector3(x,y,z));}
+  var g=new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 32, 1.4, 5, false);
+  return new THREE.Mesh(g, new THREE.MeshLambertMaterial({color:orangeD}));
+}
+GG.add(cable(-span/2, deckY+4, -towerX, 235, -60, 0)); GG.add(cable(-towerX, 235, towerX, 235, 95, 0)); GG.add(cable(towerX, 235, span/2, deckY+4, -60, 0));
+var suspGeo = new THREE.BufferGeometry(); var sp=[];
+for(var sx=-towerX+15; sx<towerX; sx+=15){
+  var tt=(sx+towerX)/(2*towerX); var cy = 235 - 95*Math.sin(Math.PI*tt);
+  sp.push(sx, deckY+3, 0, sx, cy, 0);
+}
+suspGeo.setAttribute('position', new THREE.Float32BufferAttribute(sp,3));
+GG.add(new THREE.LineSegments(suspGeo, new THREE.LineBasicMaterial({color:0x6e2418})));
+/* deck lights (night) */
+var dlGeo = new THREE.BufferGeometry(); var dlp=[];
+for(var dx=-span/2; dx<=span/2; dx+=24){ dlp.push(dx, deckY+5, 12, dx, deckY+5, -12); }
+dlGeo.setAttribute('position', new THREE.Float32BufferAttribute(dlp,3));
+var deckLights = new THREE.Points(dlGeo, new THREE.PointsMaterial({color:0xffb35c, size:3.2, transparent:true, opacity:0, sizeAttenuation:true}));
+GG.add(deckLights);
+GG.position.set(0,0,0); scene.add(GG);
+
+/* ---------- SF skyline ---------- */
+var city = new THREE.Group();
+var rng = (function(){var s=42; return function(){s=(s*16807)%2147483647; return s/2147483647;};})();
+var winPts = [];
+for(var b=0;b<46;b++){
+  var bx = 60 + rng()*380, bz = -880 + rng()*600, bw = 18+rng()*26, bd = 18+rng()*26, bh = 30+rng()*130;
+  var shade = 0.55+rng()*0.3;
+  var col = new THREE.Color(0.62*shade, 0.66*shade, 0.72*shade);
+  var bm = new THREE.Mesh(new THREE.BoxGeometry(bw,bh,bd), new THREE.MeshLambertMaterial({color:col}));
+  bm.position.set(bx, 3+bh/2, bz); city.add(bm);
+  for(var wy=8; wy<bh-4; wy+=11) for(var wx=-bw/2+4; wx<bw/2-3; wx+=8){
+    if(rng()<0.55) winPts.push(bx+wx, 3+wy, bz + (rng()<0.5? bd/2+0.4 : -bd/2-0.4));
+  }
+}
+var trans = new THREE.Mesh(new THREE.ConeGeometry(20, 150, 4), new THREE.MeshLambertMaterial({color:0xd8d4c8}));
+trans.position.set(330, 78, -480); trans.rotation.y = Math.PI/4; city.add(trans);
+var sales = new THREE.Mesh(new THREE.CylinderGeometry(10, 16, 180, 12), new THREE.MeshLambertMaterial({color:0xaab6c4}));
+sales.position.set(210, 93, -620); city.add(sales);
+var coit = new THREE.Mesh(new THREE.CylinderGeometry(6, 7, 60, 10), new THREE.MeshLambertMaterial({color:0xd0cbbd}));
+coit.position.set(430, 33, -380); city.add(coit);
+var winGeo = new THREE.BufferGeometry();
+winGeo.setAttribute('position', new THREE.Float32BufferAttribute(winPts,3));
+var cityLights = new THREE.Points(winGeo, new THREE.PointsMaterial({color:0xffd27a, size:2.6, transparent:true, opacity:0}));
+city.add(cityLights);
+scene.add(city);
+
+/* ---------- Marin trees ---------- */
+var treeGeo = new THREE.ConeGeometry(3.6, 15, 6);
+var treeMat = new THREE.MeshLambertMaterial({color:0x2e4a2e});
+var trees = new THREE.InstancedMesh(treeGeo, treeMat, 420);
+var dummy = new THREE.Object3D(); var placed=0;
+for(var ti=0; ti<3000 && placed<420; ti++){
+  var tx=-1400+rng()*1600, tz=150+rng()*900; var th=hillH(tx,tz);
+  if(th>25){ dummy.position.set(tx, th-2+6, tz); var ts=0.55+rng()*0.85; dummy.scale.set(ts,ts,ts); dummy.rotation.y=rng()*6.28; dummy.updateMatrix(); trees.setMatrixAt(placed++, dummy.matrix); }
+}
+scene.add(trees);
+/* valley hill trees */
+var trees2 = new THREE.InstancedMesh(treeGeo, treeMat, 200); placed=0;
+for(var tj=0; tj<2000 && placed<200; tj++){
+  var vx=-1300+rng()*700, vz=-2600+rng()*1400; var vh=hillH(vx,vz);
+  if(vh>30){ dummy.position.set(vx, vh-2+6, vz); var vs=0.55+rng()*0.9; dummy.scale.set(vs,vs,vs); dummy.updateMatrix(); trees2.setMatrixAt(placed++, dummy.matrix); }
+}
+scene.add(trees2);
+
+/* ---------- sailboats ---------- */
+var boats = new THREE.Group();
+function sailboat(x,z){
+  var g=new THREE.Group();
+  var hull=new THREE.Mesh(new THREE.BoxGeometry(10,3,3.4), new THREE.MeshLambertMaterial({color:0xf0ede6})); hull.position.y=1; g.add(hull);
+  var mast=new THREE.Mesh(new THREE.CylinderGeometry(0.25,0.25,16,4), new THREE.MeshLambertMaterial({color:0x8a8178})); mast.position.y=9; g.add(mast);
+  var sh=new THREE.Shape(); sh.moveTo(0,0); sh.lineTo(0,13); sh.lineTo(7,0); sh.lineTo(0,0);
+  var sail=new THREE.Mesh(new THREE.ShapeGeometry(sh), new THREE.MeshLambertMaterial({color:0xffffff, side:THREE.DoubleSide}));
+  sail.position.set(0.4,3,0); g.add(sail);
+  g.position.set(x,0,z); g.rotation.y=rng()*6.28; return g;
+}
+[[-180,-260],[120,-520],[-320,-640],[40,-880],[-140,-980]].forEach(function(p){boats.add(sailboat(p[0],p[1]));});
+scene.add(boats);
+
+/* ---------- Silicon Valley ---------- */
+var valley = new THREE.Group();
+/* Apple Park */
+var ring = new THREE.Mesh(new THREE.TorusGeometry(150, 22, 12, 64), new THREE.MeshPhongMaterial({color:0xd9dde2, specular:0x8899aa, shininess:60}));
+ring.rotation.x = Math.PI/2; ring.position.set(-120, 12, -1520); valley.add(ring);
+var orchard = new THREE.InstancedMesh(new THREE.SphereGeometry(7, 6, 5), new THREE.MeshLambertMaterial({color:0x3f6b35}), 90);
+placed=0; for(var ai=0; ai<90; ai++){ var an=rng()*6.28, ar=rng()*100; dummy.position.set(-120+Math.cos(an)*ar, 9, -1520+Math.sin(an)*ar); dummy.scale.set(1,1,1); dummy.updateMatrix(); orchard.setMatrixAt(placed++, dummy.matrix); }
+valley.add(orchard);
+/* Googleplex */
+var gcols=[0x4285f4,0xea4335,0xfbbc05,0x34a853];
+for(var gi=0; gi<7; gi++){
+  var gh = 26+rng()*26; var gb = box(64, gh, 48, 0xe8e6e0, 115+rng()*170, 5+gh/2, -1895+rng()*140, rng()*0.8);
+  var stripe = box(64.5, 3, 48.5, gcols[gi%4], gb.position.x, 5+gh+1, gb.position.z, gb.rotation.y);
+}
+/* Google bikes */
+for(var bi=0; bi<8; bi++){ box(5,3.5,2, gcols[bi%4], 100+rng()*220, 4, -1940+rng()*200); }
+/* Stanford */
+var quad = [[-60,0],[60,0],[-60,-90],[60,-90]];
+quad.forEach(function(q){
+  var qb = box(110, 34, 50, 0xcbb890, -100+q[0]*1.7, 14, -2150+q[1]*1.7);
+  var roof = new THREE.Mesh(new THREE.ConeGeometry(72, 26, 4), new THREE.MeshLambertMaterial({color:0x9c3f2e}));
+  roof.position.set(-100+q[0]*1.7, 44, -2150+q[1]*1.7); roof.rotation.y=Math.PI/4; roof.scale.set(1,1,0.5); valley.add(roof);
+});
+var hoover = box(30, 130, 30, 0xcbb890, -100, 67, -2310);
+var hcap = new THREE.Mesh(new THREE.ConeGeometry(18, 22, 8), new THREE.MeshLambertMaterial({color:0x9c3f2e}));
+hcap.position.set(-100, 142, -2310); valley.add(hcap);
+/* palm drive */
+function palm(x,z){
+  var g=new THREE.Group();
+  var trunk=new THREE.Mesh(new THREE.CylinderGeometry(1.2,1.8,32,5), new THREE.MeshLambertMaterial({color:0x8a6f4d})); trunk.position.y=16; g.add(trunk);
+  for(var f=0; f<6; f++){ var fr=new THREE.Mesh(new THREE.ConeGeometry(3.4, 17, 4), new THREE.MeshLambertMaterial({color:0x3e6b34})); fr.position.y=33; fr.rotation.z=1.9; fr.rotation.y=f*1.047; fr.translateY(4); g.add(fr); }
+  g.position.set(x,2,z); return g;
+}
+for(var pi=0; pi<12; pi++){ valley.add(palm(-160, -1980-pi*22)); valley.add(palm(-40, -1980-pi*22)); }
+/* Computer History Museum */
+var chm = box(190, 36, 90, 0xdcd8d0, 220, 19, -2480);
+var chmGlass = box(190.5, 16, 90.5, 0x7fa8b8, 220, 13, -2480);
+/* campus ground pads */
+function pad(x,z,r,c,y){ var m=new THREE.Mesh(new THREE.CircleGeometry(r,40), new THREE.MeshLambertMaterial({color:c})); m.rotation.x=-Math.PI/2; m.position.set(x,y,z); valley.add(m); }
+pad(-120,-1520,128,0xc9c2a8,10.5);  /* apple courtyard */
+pad(-120,-1520,185,0xd8d4c4,6.2);   /* apple grounds */
+pad(200,-1840,175,0xdedad2,6.2);    /* googleplex */
+pad(-100,-2200,200,0xd6c8a4,6.0);   /* stanford */
+pad(220,-2480,125,0xdedad2,6.0);    /* chm */
+/* campus night lights */
+var vlPts=[];
+[[-120,-1520,150,120],[200,-1840,140,140],[-100,-2200,160,140],[220,-2480,110,80]].forEach(function(c){
+  for(var li=0; li<c[3]; li++){ var la=rng()*6.283, lr=Math.sqrt(rng())*c[2]; vlPts.push(c[0]+Math.cos(la)*lr, 12+rng()*42, c[1]+Math.sin(la)*lr); }
+});
+var vlGeo=new THREE.BufferGeometry(); vlGeo.setAttribute('position', new THREE.Float32BufferAttribute(vlPts,3));
+var valleyLights = new THREE.Points(vlGeo, new THREE.PointsMaterial({color:0xffd9a0, size:6, transparent:true, opacity:0, sizeAttenuation:true}));
+valley.add(valleyLights);
+scene.add(valley);
+
+/* ---------- stars & birds ---------- */
+var starGeo = new THREE.BufferGeometry(); var sp2=[];
+for(var si=0; si<900; si++){ var sa=rng()*6.283, se=rng()*1.2+0.08, sr=6000; sp2.push(Math.cos(sa)*Math.cos(se)*sr, Math.sin(se)*sr, Math.sin(sa)*Math.cos(se)*sr); }
+starGeo.setAttribute('position', new THREE.Float32BufferAttribute(sp2,3));
+var stars = new THREE.Points(starGeo, new THREE.PointsMaterial({color:0xcdd8ff, size:14, transparent:true, opacity:0, fog:false, sizeAttenuation:true}));
+scene.add(stars);
+var birdGeo = new THREE.BufferGeometry(); var bp=[];
+for(var bi2=0; bi2<14; bi2++){ bp.push(-300+rng()*700, 120+rng()*140, 300-rng()*900); }
+birdGeo.setAttribute('position', new THREE.Float32BufferAttribute(bp,3));
+var birds = new THREE.Points(birdGeo, new THREE.PointsMaterial({color:0x2a2a30, size:5, transparent:true, opacity:0.85}));
+scene.add(birds);
+
+/* ---------- camera path ---------- */
+var path = new THREE.CatmullRomCurve3([
+  new THREE.Vector3(  60,  90,  520),
+  new THREE.Vector3(-140,  82,  250),
+  new THREE.Vector3(-540,  92,   10),
+  new THREE.Vector3(-580, 112, -560),
+  new THREE.Vector3(-420, 120, -880),
+  new THREE.Vector3(-240, 105, -1150),
+  new THREE.Vector3( -80, 150, -1470),
+  new THREE.Vector3( 430, 150, -1830),
+  new THREE.Vector3( 120, 125, -2210),
+  new THREE.Vector3( 360, 125, -2440),
+  new THREE.Vector3(   0, 300, -2850)
+]);
+var lookAhead = new THREE.Vector3();
+
+/* ---------- day/night keyframes ---------- */
+/* t: 0 fog -> 0.2 sunrise -> 0.45 day -> 0.75 gold -> 0.9 dusk -> 1 night */
+var skyKeys = [
+  {t:0.00, top:0x9fb4c8, mid:0xcfd6dd, bot:0xdfe3e6, fog:0xcfd6dd, fd:0.0021, sun:0xE8E0D0, sunI:0.05, hemi:0.55, sunl:0.10, sx:0.4, sy:0.06, stars:0, city:0, deck:0, water:0x5d7684},
+  {t:0.18, top:0x8fb0d8, mid:0xf6c9a0, bot:0xf9e2c4, fog:0xecd6bd, fd:0.0016, sun:0xffc27a, sunI:1.0, hemi:0.60, sunl:0.85, sx:0.75, sy:0.10, stars:0, city:0, deck:0, water:0x4d7590},
+  {t:0.42, top:0x3f7dc2, mid:0x9ec8e8, bot:0xd6ecf6, fog:0xc6dcea, fd:0.00055, sun:0xfff3da, sunI:1.0, hemi:0.68, sunl:1.00, sx:0.3, sy:0.75, stars:0, city:0, deck:0, water:0x2e6b8f},
+  {t:0.80, top:0x4a6db0, mid:0xf0a868, bot:0xf8d09a, fog:0xe4bd94, fd:0.0008, sun:0xff9e4a, sunI:1.0, hemi:0.66, sunl:0.85, sx:-0.45, sy:0.42, stars:0, city:0.15, deck:0.25, water:0x3a5f7e},
+  {t:0.96, top:0x2c2f5e, mid:0xb06a8a, bot:0xe8956c, fog:0x8a6a80, fd:0.0015, sun:0xff7e4a, sunI:0.6, hemi:0.52, sunl:0.60, sx:-0.8, sy:0.10, stars:0.25, city:0.7, deck:0.8, water:0x27354f},
+  {t:1.00, top:0x060a18, mid:0x101a38, bot:0x1c2a4a, fog:0x0c1426, fd:0.0020, sun:0x8fb0ff, sunI:0.12, hemi:0.14, sunl:0.08, sx:0.2, sy:0.7, stars:1, city:1, deck:1, water:0x101c30}
+];
+function lerpKeys(t){
+  var a=skyKeys[0], b=skyKeys[skyKeys.length-1];
+  for(var i=0;i<skyKeys.length-1;i++){ if(t>=skyKeys[i].t && t<=skyKeys[i+1].t){ a=skyKeys[i]; b=skyKeys[i+1]; break; } }
+  var f=(t-a.t)/Math.max(0.0001,(b.t-a.t)); f=Math.max(0,Math.min(1,f));
+  var out={};
+  ['top','mid','bot','fog','sun','water'].forEach(function(k){ out[k]=new THREE.Color(a[k]).lerp(new THREE.Color(b[k]), f); });
+  ['sunI','hemi','sunl','sx','sy','stars','city','deck','fd'].forEach(function(k){ out[k]=a[k]+(b[k]-a[k])*f; });
+  return out;
+}
+
+/* ---------- overlays ---------- */
+var panels = Array.prototype.slice.call(document.querySelectorAll('.panel, .vlabel'));
+var dots = Array.prototype.slice.call(document.querySelectorAll('#dots a'));
+var foot = document.getElementById('foot'), cue = document.getElementById('cue');
+function fade(p, a, b){
+  var w = 0.035;
+  if(p < a-w || p > b+w) return 0;
+  return Math.min(1, (p-(a-w))/w) * Math.min(1, ((b+w)-p)/w);
+}
+function panelY(el, op){ el.style.transform = el.style.transform; }
+
+/* ---------- scroll ---------- */
+var doc = document.documentElement;
+function targetProg(){ if(pinP!==null && performance.now()<pinUntil) return pinP; var max = doc.scrollHeight - window.innerHeight; return max>0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0; }
+var prog = 0;
+var qs = new URLSearchParams(location.search);
+var pinP=null, pinUntil=0;
+if(qs.has('p')){ pinP = parseFloat(qs.get('p'))||0; prog = pinP; pinUntil = performance.now()+9000; window.addEventListener('load', function(){ window.scrollTo(0, pinP*(doc.scrollHeight-window.innerHeight)); }); }
+dots.forEach(function(d){ d.addEventListener('click', function(e){ e.preventDefault(); var p=parseFloat(d.dataset.p); window.scrollTo({top: p*(doc.scrollHeight-window.innerHeight), behavior: reduce?'auto':'smooth'}); }); });
+Array.prototype.forEach.call(document.querySelectorAll('nav a[data-p]'), function(a){ a.addEventListener('click', function(e){ e.preventDefault(); var p=parseFloat(a.dataset.p); window.scrollTo({top: p*(doc.scrollHeight-window.innerHeight), behavior: reduce?'auto':'smooth'}); }); });
+
+function resize(){ var w=window.innerWidth, h=window.innerHeight; renderer.setSize(w,h,false); camera.aspect=w/h; camera.updateProjectionMatrix(); }
+window.addEventListener('resize', resize); resize();
+
+var clock = new THREE.Clock();
+var interest = [
+  {a:0.00, b:0.15, at:new THREE.Vector3(60, 100, 0)},     /* the bridge */
+  {a:0.16, b:0.34, at:new THREE.Vector3(350, 40, -820)},  /* look at city */
+  {a:0.36, b:0.52, at:new THREE.Vector3(160, 6, -380)},  /* alcatraz */
+  {a:0.62, b:0.71, at:new THREE.Vector3(-120, 12, -1520)},
+  {a:0.68, b:0.80, at:new THREE.Vector3(200, 34, -1840)},
+  {a:0.76, b:0.88, at:new THREE.Vector3(-100, 45, -2280)},
+  {a:0.84, b:0.92, at:new THREE.Vector3(220, 34, -2480)},
+  {a:0.86, b:1.01, at:new THREE.Vector3(0, 40, -600)}     /* look back north at night */
+];
+function frame(){
+  var t = clock.getElapsedTime();
+  var tp = targetProg();
+  prog += (tp - prog) * (reduce ? 1 : 0.055);
+  var p = Math.max(0, Math.min(1, prog));
+
+  /* camera */
+  var cp = path.getPoint(p);
+  var lp2 = path.getPoint(Math.min(1, p+0.025));
+  lookAhead.copy(lp2);
+  interest.forEach(function(ii){ if(p>ii.a && p<ii.b){ var w = Math.sin(Math.PI*(p-ii.a)/(ii.b-ii.a)); lookAhead.lerp(ii.at, w*0.8); } });
+  camera.position.copy(cp);
+  if(!reduce){ camera.position.y += Math.sin(t*0.8)*1.6; camera.position.x += Math.sin(t*0.5)*1.1; }
+  camera.lookAt(lookAhead);
+  if(!reduce) camera.rotation.z += Math.sin(t*0.4)*0.006;
+
+  /* day/night */
+  var k = lerpKeys(p);
+  skyUni.topColor.value.copy(k.top); skyUni.midColor.value.copy(k.mid); skyUni.botColor.value.copy(k.bot);
+  skyUni.sunColor.value.copy(k.sun); skyUni.sunI.value = k.sunI;
+  skyUni.sunDir.value.set(k.sx, k.sy, -0.55).normalize();
+  scene.fog.color.copy(k.fog); scene.fog.density = k.fd;
+  hemi.color.copy(k.mid); hemi.intensity = k.hemi;
+  sun.color.copy(k.sun); sun.intensity = k.sunl; bounce.intensity = 0.05 + k.sunl*0.45;
+  sun.position.set(k.sx*1000, k.sy*1000, -550); sun.target.position.set(0,0,-800);
+  amb.intensity = 0.08 + k.hemi*0.10;
+  stars.material.opacity = k.stars;
+  cityLights.material.opacity = k.city;
+  deckLights.material.opacity = k.deck;
+  valleyLights.material.opacity = k.city*k.city;
+  water.material.color.copy(k.water);
+  sky.position.copy(camera.position);
+
+  /* water waves */
+  if(!reduce){
+    for(var i=0;i<wpos.count;i++){
+      var x=wbase[i*3], z=wbase[i*3+2];
+      wpos.setY(i, Math.sin(x*0.008+t*0.9)*2.2 + Math.cos(z*0.011+t*0.7)*2.0 + Math.sin((x+z)*0.004+t*0.5)*1.6);
+    }
+    wpos.needsUpdate = true;
+    boats.children.forEach(function(b2,i2){ b2.position.y = Math.sin(t*0.9+i2*2.1)*0.8; b2.rotation.z = Math.sin(t*0.7+i2)*0.05; });
+    var bpp = birds.geometry.attributes.position;
+    for(var bj=0; bj<bpp.count; bj++){ bpp.setX(bj, bpp.getX(bj)+0.35); if(bpp.getX(bj)>700) bpp.setX(bj,-700); }
+    bpp.needsUpdate = true;
   }
 
-  // --- reveal cards / stops ---
-  var io = new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
-  },{threshold:.25});
-  document.querySelectorAll('.card,.stop').forEach(function(el){ io.observe(el); });
+  /* overlays */
+  panels.forEach(function(el){
+    var op = fade(p, parseFloat(el.dataset.a), parseFloat(el.dataset.b));
+    el.style.opacity = op;
+    el.classList.toggle('on', op>0.6);
+    if(el.classList.contains('panel')) el.style.marginTop = ((1-Math.min(1,op))*24)+'px';
+  });
+  foot.style.opacity = p>0.972 ? Math.min(1,(p-0.972)/0.02) : 0;
+  foot.classList.toggle('on', p>0.972);
+  cue.style.opacity = p<0.03 ? 1 : Math.max(0, 1-(p-0.03)/0.02);
+  var di = p<0.13?0 : p<0.33?1 : p<0.53?2 : p<0.68?3 : p<0.89?4 : 5;
+  dots.forEach(function(d,i2){ d.classList.toggle('on', i2===di); });
 
-  // --- rail active state ---
-  var dots = Array.prototype.slice.call(document.querySelectorAll('.rail a'));
-  var secIO = new IntersectionObserver(function(es){
-    es.forEach(function(e){
-      if(e.isIntersecting){
-        dots.forEach(function(d){ d.classList.toggle('on', d.dataset.sec === e.target.id); });
-      }
-    });
-  },{threshold:.4});
-  document.querySelectorAll('section[id]').forEach(function(s){ secIO.observe(s); });
-
-  // --- scroll loop (lerped for smoothness) ---
-  var target = 0, current = 0, ticking = false;
-  function loop(){
-    current += (target - current) * .14;
-    if(Math.abs(target - current) > .1){ parallax(); requestAnimationFrame(loop); }
-    else { ticking = false; }
-  }
-  function onScroll(){
-    target = window.scrollY;
-    if(reduced) return;
-    parallax();
-    if(!ticking){ ticking = true; requestAnimationFrame(loop); }
-  }
-  window.addEventListener('scroll', onScroll, {passive:true});
-  window.addEventListener('resize', onScroll);
-  onScroll();
+  renderer.render(scene, camera);
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
 })();
 </script>
 </body>
