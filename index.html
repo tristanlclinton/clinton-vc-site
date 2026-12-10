@@ -10,13 +10,13 @@
 <meta property="og:description" content="Growth and fundraising advisor.">
 <meta property="og:url" content="https://clinton.vc/">
 <meta property="og:type" content="website">
+<meta name="theme-color" content="#f3efe6">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..600,0..100&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 
 <!-- =====================================================================
      SITE CONFIG — edit everything here. Nothing below needs touching.
-     Lines marked PLACEHOLDER are waiting for your real copy or links.
      ===================================================================== -->
 <script>
 window.SITE = {
@@ -65,187 +65,218 @@ window.SITE = {
 
 
 <style>
-/* VOICE  quiet, private, elegant: an advisor's calling card, not a pitch
-   IDEA   a letterpress card and a fine-ruled ledger: hairlines, air, one ink
-   PICTURE a single hairline compounding curve that draws itself under the name
-   COLOUR white / near-black ink / one deep ultramarine accent; night is ink-blue black
-   TYPE   Instrument Serif for display, Inter for text
-   LAYOUT name across the top, curve band full width beneath; sections as ruled rows, label left, content right; stacked on phones */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1014);--ink:light-dark(#121316,#eceae4);--mute:light-dark(#5f6168,#9a9ca3);--rule:light-dark(#e6e6e3,#24272e);--soft:light-dark(#f6f6f4,#15181e);--acc:light-dark(#2b3a9e,#9fb0ff);--acc-ink:light-dark(#ffffff,#0e1014)}
+/* VOICE   quiet and confident: an advisor's private card, set like a fine journal
+   IDEA    a sheet of warm paper ruled into a strict 12-column grid, one cobalt ink
+   PICTURE a field of small dots drifting like a slow market, parting softly around the cursor
+   COLOUR  paper #f3efe6, ink #16150f, cobalt #2433e0; night is warm black with periwinkle
+   TYPE    Fraunces (soft, low optical size) for display, Instrument Sans for text, JetBrains Mono for labels
+   LAYOUT  huge name across the top, hairline, then tagline left and the field right; ruled rows below, label left, content right; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#f3efe6,#141310);--ink:light-dark(#16150f,#ede8dc);--mute:light-dark(#625e55,#a39e92);--line:light-dark(#d9d3c6,#2e2c27);--card:light-dark(#f8f5ee,#1a1915);--acc:light-dark(#2433e0,#9aa4ff);--on-acc:light-dark(#ffffff,#141310)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-.wrap{--gl:max(6vw,20px,env(safe-area-inset-left,0px));--gr:max(6vw,20px,env(safe-area-inset-right,0px));max-width:1120px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
-.rule{position:relative}
-.rule::before{content:"";position:absolute;top:0;left:var(--gl);right:var(--gr);height:1px;background:var(--rule)}
-.serif{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-weight:400}
+html{scroll-behavior:smooth;scroll-padding-top:16px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Instrument Sans","Helvetica Neue",Arial,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{--g:max(5vw,20px);max-width:1280px;margin:0 auto;padding-inline:max(var(--g),env(safe-area-inset-left,0px)) max(var(--g),env(safe-area-inset-right,0px))}
+.disp{font-family:Fraunces,"Iowan Old Style","Palatino Linotype",Georgia,serif;font-weight:400;font-optical-sizing:none;font-variation-settings:"opsz" 30,"SOFT" 100}
+.mono{font-family:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:13px;font-weight:400;letter-spacing:0;line-height:1.4}
 a{color:inherit}
 [hidden]{display:none!important}
-:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+:focus-visible{outline:2px solid var(--acc);outline-offset:4px;border-radius:2px}
+::selection{background:var(--acc);color:var(--on-acc)}
+.u{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .45s cubic-bezier(.2,.7,.2,1)}
+.u:hover,.u:focus-visible{background-size:100% 1px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:28px}
-.mark{font-size:22px;text-decoration:none;letter-spacing:-.01em}
-.nav{display:flex;gap:4px 26px;flex-wrap:wrap;font-size:14.5px}
-.nav a{color:var(--mute);text-decoration:none;padding-block:10px}
-.nav a:hover{color:var(--ink)}
-.hero{padding-top:clamp(40px,9vw,120px)}
+.progress{position:fixed;inset:0 0 auto;height:2px;background:var(--acc);transform-origin:0 50%;transform:scaleX(0);z-index:20;pointer-events:none}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px 24px;flex-wrap:wrap;padding-block:22px;border-bottom:1px solid var(--line)}
+.mark{text-decoration:none;font-size:20px;font-variation-settings:"opsz" 30,"SOFT" 100}
+.nav{display:flex;flex-wrap:wrap;gap:0 24px}
 
-.hero h1{margin:0;font-size:clamp(58px,11.5vw,136px);line-height:.98;letter-spacing:-.025em;text-wrap:balance}
-.hero p{margin:clamp(18px,2.4vw,28px) 0 0;font-size:clamp(18px,2vw,21px);color:var(--mute);letter-spacing:-.005em}
-.curve{position:relative;height:clamp(150px,24vw,260px);margin-top:clamp(28px,5vw,56px)}
-.curve svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.curve .ln{fill:none;stroke:var(--acc);stroke-width:1.5;stroke-linecap:round}
-.curve .gd{stroke:var(--rule);stroke-width:1}
-.curve .pt{fill:var(--bg);stroke:var(--acc);stroke-width:1.5}
-.curve .area{fill:url(#fade)}
-.draw{animation:draw 2.4s cubic-bezier(.65,0,.35,1) .2s both}
-.pop{animation:pop .6s ease-out both}
-@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
-@keyframes pop{from{opacity:0}to{opacity:1}}
+.nav a{color:var(--mute);padding-block:12px}
+.nav a:hover{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.progress{display:none}}
 </style>
-<header class="wrap top">
-  <a class="mark serif" href="#top" id="mark">Tristan Clinton</a>
-  <nav class="nav" aria-label="Sections">
-    <a href="#about">About</a>
-    <a href="#ecosystem" id="nav-eco" hidden>In the ecosystem</a>
-    <a href="#partner">Partner</a>
-    <a href="#talk">Book a time</a>
-  </nav>
+<div class="progress" id="progress" aria-hidden="true"></div>
+<header class="wrap">
+  <div class="top">
+    <a class="mark disp" href="#top" id="mark">Tristan Clinton</a>
+    <nav class="nav mono" aria-label="Sections">
+      <a class="u" href="#about">About</a>
+      <a class="u" href="#ecosystem" id="nav-eco" hidden>In the ecosystem</a>
+      <a class="u" href="#partner">Partner</a>
+      <a class="u" href="#talk">Book a time</a>
+    </nav>
+  </div>
 </header>
 
+<style>
+.hero{padding-top:clamp(40px,7vw,96px)}
+.hero h1{margin:0;font-size:clamp(76px,15.5vw,212px);line-height:.92;letter-spacing:-.035em;font-weight:340}
+.ln{display:block;overflow:hidden;padding-bottom:.06em;margin-bottom:-.06em}
+.ln>span{display:block;animation:rise 1.15s cubic-bezier(.2,.75,.15,1) both}
+.ln:nth-child(2)>span{animation-delay:.12s;padding-left:.9em}
+@keyframes rise{from{transform:translateY(105%)}to{transform:none}}
+.split{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-top:clamp(32px,5vw,64px);border-top:1px solid var(--line)}
+.lead{grid-column:1/5;padding:28px 28px 32px 0;border-right:1px solid var(--line);display:flex;flex-direction:column;justify-content:space-between;gap:28px;animation:fade .9s ease-out .45s both}
+.lead p{margin:0;font-size:clamp(21px,2vw,25px);line-height:1.3;letter-spacing:-.01em;text-wrap:balance}
+.lead a{align-self:flex-start;color:var(--acc);padding-block:8px}
+.fieldbox{grid-column:5/13;position:relative;height:clamp(260px,30vw,380px);animation:fade 1.4s ease-out .3s both}
+.fieldbox canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@media(max-width:760px){.split{grid-template-columns:minmax(0,1fr)}.fieldbox{grid-column:1;grid-row:1;height:240px;border-bottom:1px solid var(--line)}.lead{grid-column:1;border-right:0;padding:24px 0 8px}.ln:nth-child(2)>span{padding-left:.55em}}
+
+</style>
 <main id="top">
 <section class="wrap hero" aria-labelledby="name">
-  <h1 class="serif" id="name">Tristan Clinton</h1>
-  <p id="tagline">Growth and fundraising advisor</p>
-  <div class="curve" aria-hidden="true"><svg id="curve"></svg></div>
-</section>
-
-<style>
-.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:24px clamp(24px,5vw,72px);padding-block:clamp(48px,8vw,104px)}
-
-.row.full>.grid{grid-column:1/-1}
-.row>h2{margin:0;font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0;padding-top:.5em}
-.lede p{margin:0 0 1em;font-size:clamp(22px,2.6vw,30px);line-height:1.35;letter-spacing:-.01em;max-width:30em}
-.lede p:last-child{margin-bottom:0}
-.more{margin-top:18px;font-family:Inter,system-ui,sans-serif;font-size:15.5px}
-@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr)}.row>h2{padding-top:0}}
-@media(max-width:600px){.nav{gap:4px 18px;font-size:14px}}
-</style>
-<section class="wrap row rule" id="about" aria-labelledby="about-h">
-  <h2 id="about-h">About</h2>
-  <div>
-    <div class="lede serif" id="bio"></div>
-    <a class="tlink more" id="bio-more" href="#" target="_blank" rel="noopener"><span id="bio-more-label">Full background on LinkedIn</span>
-      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+  <h1 class="disp" id="name"><span class="ln"><span>Tristan</span></span><span class="ln"><span>Clinton</span></span></h1>
+  <div class="split">
+    <div class="lead">
+      <p id="tagline">Growth and fundraising advisor</p>
+      <a class="mono u" href="#talk">Book a time ↓</a>
+    </div>
+    <div class="fieldbox" aria-hidden="true"><canvas id="field"></canvas><span id="acc-probe" style="color:var(--acc);display:none"></span></div>
   </div>
 </section>
 
 <style>
-.talk p{margin:0 0 28px;font-size:18px;max-width:34em}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-size:15.5px;font-weight:500;text-decoration:none;border:1px solid var(--ink);transition:background .2s,color .2s,border-color .2s,transform .2s}
-.btn svg{width:16px;height:16px;flex:none;transition:transform .2s}
-.btn.pri{background:var(--ink);color:var(--bg)}
-.btn.pri:hover{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
-.btn.sec:hover{border-color:var(--acc);color:var(--acc)}
-.btn:hover svg{transform:translateX(3px)}
-@media(max-width:420px){.btn{width:100%;justify-content:center}}
+.row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:28px;padding-block:clamp(56px,9vw,128px);border-top:1px solid var(--line)}
+.row>h2{grid-column:1/4;margin:0 0 24px;color:var(--mute);padding-top:.6em}
+.row>.body{grid-column:4/13}
+.bio p{margin:0;font-size:clamp(28px,3.4vw,46px);line-height:1.18;letter-spacing:-.02em;max-width:22em;text-wrap:pretty}
+.more{display:inline-block;margin-top:28px;color:var(--acc);padding-block:8px}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.75,.15,1)}
+.js .rv.in{opacity:1;transform:none}
+@media(max-width:760px){.row>h2,.row>.body{grid-column:1/-1}.row>h2{padding-top:0}}
 </style>
-<section class="wrap row rule talk" id="talk" aria-labelledby="talk-h">
-  <h2 id="talk-h">Talk</h2>
-  <div>
-    <p id="booking-line"></p>
+<section class="wrap" id="about" aria-labelledby="about-h">
+  <div class="row">
+    <h2 class="mono rv" id="about-h">About</h2>
+    <div class="body rv">
+      <div class="bio disp" id="bio"></div>
+      <a class="mono u more" id="bio-more" href="#" target="_blank" rel="noopener"><span id="bio-more-label">Full background on LinkedIn</span> ↗</a>
+    </div>
+  </div>
+</section>
 
-    <div class="btns">
-      <a class="btn pri" id="cal-btn" href="#" target="_blank" rel="noopener"><span id="cal-label">Book a time with me and my partner</span>
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
-      <a class="btn sec" id="li-btn" href="#" target="_blank" rel="noopener">LinkedIn
-        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+
+<style>
+.talk p{margin:0 0 32px;font-size:clamp(19px,1.8vw,22px);line-height:1.45;max-width:30em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:54px;padding:0 26px;border-radius:999px;border:1px solid var(--ink);font-size:16px;font-weight:500;text-decoration:none;transition:background-color .3s,color .3s,border-color .3s,transform .35s cubic-bezier(.2,.75,.15,1);will-change:transform}
+.btn .ar{display:inline-block;transition:transform .35s cubic-bezier(.2,.75,.15,1)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.btn.pri:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.sec:hover{background:var(--ink);color:var(--bg)}
+.btn:hover .ar{transform:translateX(4px)}
+@media(max-width:460px){.btn{width:100%;font-size:15px;padding:0 18px;gap:10px;white-space:nowrap}}
+</style>
+<section class="wrap talk" id="talk" aria-labelledby="talk-h">
+  <div class="row">
+    <h2 class="mono rv" id="talk-h">Talk</h2>
+    <div class="body rv">
+      <p id="booking-line"></p>
+      <div class="btns">
+        <a class="btn pri mag" id="cal-btn" href="#" target="_blank" rel="noopener"><span id="cal-label">Book a time with me and my partner</span><span class="ar" aria-hidden="true">→</span></a>
+        <a class="btn sec mag" id="li-btn" href="#" target="_blank" rel="noopener">LinkedIn<span class="ar" aria-hidden="true">↗</span></a>
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(min-width:640px) and (max-width:860px){.card{padding:20px}.card h3{font-size:22px}}
-.card{display:flex;flex-direction:column;gap:22px;min-height:210px;padding:24px;border:1px solid var(--rule);border-radius:14px;text-decoration:none;background:var(--bg);transition:border-color .25s,background .25s,transform .25s}
-.card:hover{border-color:var(--acc);background:var(--soft);transform:translateY(-2px)}
-.meta{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--mute)}
-.meta b{font-weight:600;color:var(--ink)}
-.meta time{white-space:nowrap;font-variant-numeric:tabular-nums}
-.card h3{margin:0;font-size:25px;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;flex:1}
-.go{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute);transition:color .25s}
-.card:hover .go{color:var(--acc)}
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:640px){.cards{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.acard{display:flex;flex-direction:column;gap:20px;min-height:200px;padding:22px;border:1px solid var(--line);background:var(--card);text-decoration:none;transition:transform .4s cubic-bezier(.2,.75,.15,1),border-color .3s}
+.acard:hover{transform:translateY(-4px);border-color:var(--ink)}
+.acard .meta{display:flex;justify-content:space-between;gap:12px;color:var(--mute)}
+.acard h3{margin:0;font-size:24px;line-height:1.15;flex:1}
+
 </style>
-<section class="wrap row rule full" id="ecosystem" hidden aria-labelledby="eco-h">
-  <h2 id="eco-h">In the ecosystem</h2>
-  <div class="grid" id="articles"></div>
+<section class="wrap" id="ecosystem" hidden aria-labelledby="eco-h">
+  <div class="row">
+    <h2 class="mono rv" id="eco-h">In the ecosystem</h2>
+    <div class="body rv"><div class="cards" id="articles"></div></div>
+  </div>
 </section>
 
 <style>
-.partner{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 28px;align-items:start}
-.mono{width:84px;height:84px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;font-size:34px;color:var(--acc);background:var(--soft)}
-.partner h3{margin:0;font-size:clamp(34px,4vw,44px);line-height:1.05;letter-spacing:-.02em}
-.role{margin:6px 0 14px;color:var(--mute);font-size:15.5px}
-
-.tlink{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;text-decoration:none;color:var(--acc);border-bottom:1px solid transparent;transition:border-color .2s}
-.tlink:hover{border-color:var(--acc)}
-.plinks{display:flex;flex-wrap:wrap;gap:4px 28px}
-@media(max-width:480px){.partner{grid-template-columns:minmax(0,1fr)}.mono{width:64px;height:64px;font-size:26px}}
+.pcard{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 28px;align-items:center;padding:clamp(22px,3vw,36px);border:1px solid var(--line);background:var(--card);border-radius:4px;max-width:720px;transition:transform .5s cubic-bezier(.2,.75,.15,1),box-shadow .5s,border-color .3s}
+.pcard:hover,.pcard:focus-within{transform:translateY(-5px);border-color:color-mix(in srgb,var(--ink) 30%,var(--line));box-shadow:0 18px 40px -24px color-mix(in srgb,var(--ink) 45%,transparent)}
+.pmono{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;background:var(--acc);color:var(--on-acc);font-size:34px;line-height:1;letter-spacing:-.02em}
+.pcard h3{margin:0;font-size:clamp(34px,4vw,48px);line-height:1.05;letter-spacing:-.025em}
+.prole{margin:8px 0 0;color:var(--mute)}
+.plinks{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:0 28px;border-top:1px solid var(--line);padding-top:10px}
+.plinks a{color:var(--acc);padding-block:12px}
+@media(max-width:460px){.pmono{width:64px;height:64px;font-size:26px}}
 </style>
-<section class="wrap row rule" id="partner" aria-labelledby="partner-h">
-  <h2 id="partner-h">Partner</h2>
-  <div class="partner">
-    <div class="mono serif" id="p-mono" aria-hidden="true"></div>
-    <div>
-      <h3 class="serif" id="p-name"></h3>
-      <div class="role" id="p-role"></div>
-      <div class="plinks">
-        <a class="tlink" id="p-link" href="#" target="_blank" rel="noopener"><span id="p-label"></span>
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-        <a class="tlink" id="p-li" href="#" target="_blank" rel="noopener">LinkedIn
-          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
-      </div>
+<section class="wrap" id="partner" aria-labelledby="partner-h">
+  <div class="row">
+    <h2 class="mono rv" id="partner-h">Partner</h2>
+    <div class="body rv">
+      <article class="pcard">
+        <div class="pmono disp" id="p-mono" aria-hidden="true"></div>
+        <div>
+          <h3 class="disp" id="p-name"></h3>
+          <p class="prole mono" id="p-role"></p>
+        </div>
+        <div class="plinks mono">
+          <a class="u" id="p-link" href="#" target="_blank" rel="noopener"><span id="p-label"></span> ↗</a>
+          <a class="u" id="p-li" href="#" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+
+      </article>
     </div>
   </div>
 </section>
 </main>
 
 <style>
-.foot{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:36px 44px;font-size:14px;color:var(--mute)}
-.foot nav{display:flex;gap:22px;flex-wrap:wrap}
-.foot a{text-decoration:none;padding-block:10px}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:8px 24px;flex-wrap:wrap;padding-block:28px 40px;border-top:1px solid var(--line);color:var(--mute)}
+.foot nav{display:flex;gap:0 24px;flex-wrap:wrap}
+.foot a{padding-block:12px}
 .foot a:hover{color:var(--ink)}
+.cursor{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--acc);border-radius:50%;pointer-events:none;z-index:30;opacity:0;transition:opacity .3s,width .3s,height .3s,margin .3s;will-change:transform}
+.cursor.on{opacity:1}
+.cursor.big{width:58px;height:58px;margin:-29px 0 0 -29px}
+@media not ((hover:hover) and (pointer:fine)){.cursor{display:none}}
+@media (prefers-reduced-motion:reduce){.cursor{display:none}}
 </style>
-<footer class="wrap foot rule">
-  <span>© <span id="yr"></span> <span id="f-name">Tristan Clinton</span> · <span id="f-domain">clinton.vc</span></span>
-  <nav aria-label="Footer">
-
-    <a id="f-li" href="#" target="_blank" rel="noopener">LinkedIn</a>
-    <a id="f-cal" href="#" target="_blank" rel="noopener">Book a time</a>
-  </nav>
+<footer class="wrap">
+  <div class="foot mono">
+    <span>© <span id="yr"></span> <span id="f-name">Tristan Clinton</span> · <span id="f-domain">clinton.vc</span></span>
+    <nav aria-label="Footer">
+      <a class="u" id="f-li" href="#" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="u" id="f-cal" href="#" target="_blank" rel="noopener">Book a time</a>
+    </nav>
+  </div>
 </footer>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
 
 <script>
 {
   const S = window.SITE || {};
   const $ = id => document.getElementById(id);
+
   const txt = (id, v) => { const el = $(id); if (el && v != null) el.textContent = v; };
   const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   const safeUrl = u => /^(https?:|mailto:)/i.test(String(u || "")) ? String(u) : "#";
   const link = (id, u) => { const el = $(id); if (el) el.href = safeUrl(u); };
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(hover: hover) and (pointer: fine)").matches;
 
-  // Identity
-  txt("mark", S.name); txt("name", S.name); txt("f-name", S.name);
+  // Identity (the hero name is split one word per line)
+  if (S.name) {
+    document.title = S.name;
+    const h = $("name");
+    if (h.textContent.replace(/\s+/g, "") !== S.name.replace(/\s+/g, ""))
+      h.innerHTML = S.name.trim().split(/\s+/).map(w => `<span class="ln"><span>${esc(w)}</span></span>`).join("");
+  }
+  txt("mark", S.name); txt("f-name", S.name);
   txt("tagline", S.tagline); txt("f-domain", S.domain);
-  if (S.name) document.title = S.name;
   txt("yr", new Date().getFullYear());
 
   // Bio
@@ -256,23 +287,21 @@ a{color:inherit}
   const L = S.links || {};
   txt("booking-line", S.bookingLine);
   link("cal-btn", L.calendar); link("f-cal", L.calendar);
-  link("li-btn", L.linkedin);  link("f-li", L.linkedin); link("bio-more", L.linkedin);
+  link("li-btn", L.linkedin); link("f-li", L.linkedin); link("bio-more", L.linkedin);
   txt("cal-label", S.bookingButton);
 
-  // Articles, newest first; dates parsed as local calendar days
-
+  // Articles (hidden unless showArticles is true and an entry has a url)
   const parse = d => { const [y, m, dd] = String(d || "").split("-").map(Number); return y ? new Date(y, (m || 1) - 1, dd || 1) : null; };
   const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
+
   const showArts = S.showArticles === true;
   const arts = (showArts ? S.articles || [] : []).filter(a => /^https?:/i.test(a.url || "")).sort((a, b) => (parse(b.date) || 0) - (parse(a.date) || 0));
-  $("articles").innerHTML = arts.length ? arts.map(a => {
+  $("articles").innerHTML = arts.map(a => {
     const d = parse(a.date);
-    return `<a class="card" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">
-      <div class="meta"><b>${esc(a.source)}</b>${d ? `<time datetime="${esc(a.date)}">${esc(fmt.format(d))}</time>` : ""}</div>
-      <h3 class="serif">${esc(a.title)}</h3>
-      <span class="go">Read article <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
-    </a>`;
-  }).join("") : "";
+    return `<a class="acard" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">
+      <span class="meta mono"><b>${esc(a.source)}</b>${d ? `<time datetime="${esc(a.date)}">${esc(fmt.format(d))}</time>` : ""}</span>
+      <h3 class="disp">${esc(a.title)}</h3><span class="mono">Read article ↗</span></a>`;
+  }).join("");
   if (showArts && arts.length) { $("ecosystem").hidden = false; $("nav-eco").hidden = false; }
 
   // Partner
@@ -281,38 +310,109 @@ a{color:inherit}
   link("p-link", P.url); link("p-li", P.linkedin);
   $("p-mono").textContent = String(P.name || "").split(/\s+/).map(w => w[0] || "").join("").slice(0, 2).toUpperCase();
 
-  // Hero curve: a compounding line drawn at true pixel size
-  const svg = $("curve");
-  let drawn = false;
-  const draw = () => {
-    const W = svg.clientWidth, H = svg.clientHeight;
-    if (!W || !H) return;
-    const pad = 6, k = 3.1, n = 90;
-    const f = t => (Math.exp(k * t) - 1) / (Math.exp(k) - 1);
-    const pts = [];
-    for (let i = 0; i <= n; i++) { const t = i / n; pts.push([pad + t * (W - pad * 2), H - pad - f(t) * (H - pad * 2) * 0.92]); }
-    const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
-    const cols = W < 520 ? 4 : 8;
+  // Scroll reveals
+  if (!reduce && "IntersectionObserver" in window) {
+    document.documentElement.classList.add("js");
+    const revealIO = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("in"); revealIO.unobserve(e.target); }
+    }), { rootMargin: "0px 0px -8% 0px" });
+    document.querySelectorAll(".rv").forEach((el, i) => { el.style.transitionDelay = (el.matches(".body") ? 0.08 : 0) + "s"; revealIO.observe(el); });
+  }
 
-    let grid = "";
-    for (let i = 1; i < cols; i++) { const x = (W * i / cols).toFixed(1); grid += `<line class="gd" x1="${x}" x2="${x}" y1="0" y2="${H}"/>`; }
-    const marks = [0.25, 0.5, 0.75, 1].map(t => pts[Math.round(t * n)]);
-    const anim = drawn ? "" : "draw";
-    svg.innerHTML = `<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0" stop-color="var(--acc)" stop-opacity=".10"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>
-      ${grid}
-      <path class="area ${drawn ? "" : "pop"}" style="animation-delay:1.6s" d="${d}L${W - pad} ${H - pad}L${pad} ${H - pad}Z"/>
-      <path class="ln ${anim}" id="ln" d="${d}"/>
-      ${marks.map((p, i) => `<circle class="pt ${drawn ? "" : "pop"}" style="animation-delay:${(0.9 + i * 0.45).toFixed(2)}s" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i === 3 ? 5 : 3.5}"/>`).join("")}`;
-    const ln = $("ln");
-    if (!drawn && ln.getTotalLength) {
-      const len = ln.getTotalLength();
-      ln.style.strokeDasharray = len; ln.style.setProperty("--len", len);
-    }
-    drawn = true;
+  // Scroll progress line
+  const bar = $("progress");
+  let ticking = false;
+  const setBar = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max) : 0})`;
+    ticking = false;
+
   };
-  const curveRO = new ResizeObserver(draw);
-  curveRO.observe(svg);
+  if (!reduce) { addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(setBar); } }, { passive: true }); setBar(); }
+
+  // Magnetic buttons and cursor ring (desktop pointers only)
+  if (fine && !reduce) {
+    document.querySelectorAll(".mag").forEach(b => {
+      b.addEventListener("pointermove", e => {
+        const r = b.getBoundingClientRect();
+        const x = (e.clientX - r.left - r.width / 2) * 0.18, y = (e.clientY - r.top - r.height / 2) * 0.3;
+        b.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
+      });
+      b.addEventListener("pointerleave", () => { b.style.transform = ""; });
+    });
+    const cur = $("cursor");
+    let tx = -100, ty = -100, cx = -100, cy = -100, running = false;
+    const loop = () => {
+      cx += (tx - cx) * 0.18; cy += (ty - cy) * 0.18;
+      cur.style.transform = `translate3d(${cx.toFixed(1)}px,${cy.toFixed(1)}px,0)`;
+      if (Math.abs(tx - cx) + Math.abs(ty - cy) > 0.3) requestAnimationFrame(loop); else running = false;
+    };
+    addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      tx = e.clientX; ty = e.clientY; cur.classList.add("on");
+      cur.classList.toggle("big", !!e.target.closest("a,button"));
+      if (!running) { running = true; requestAnimationFrame(loop); }
+    }, { passive: true });
+    document.addEventListener("pointerleave", () => cur.classList.remove("on"));
+  }
+
+  // Dot field: a slow drifting lattice that parts around the pointer
+  const cv = $("field"), ctx = cv.getContext("2d"), probe = $("acc-probe");
+  let W = 0, H = 0, dpr = 1, gap = 22, inkC = "#16150f", accC = "#2433e0";
+
+  let px = -1e4, py = -1e4, pull = 0, visible = true, raf = 0;
+  const colors = () => { inkC = getComputedStyle(cv).color; accC = getComputedStyle(probe).color; };
+  const size = () => {
+    const r = cv.getBoundingClientRect();
+    W = r.width; H = r.height; dpr = Math.min(devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    gap = W < 520 ? 18 : 22;
+    colors(); if (reduce) frame(9);
+  };
+  const frame = t => {
+    ctx.clearRect(0, 0, W, H);
+    const R = 150, ink = [], acc = [];
+    for (let y = gap / 2; y < H; y += gap) for (let x = gap / 2; x < W; x += gap) {
+      const n = Math.sin(x * .011 + t * .55) + Math.cos(y * .016 - t * .4) + Math.sin((x + y) * .006 + t * .27);
+      let dx = Math.cos(n) * 3.2, dy = Math.sin(n) * 3.2, hot = 0;
+      if (pull > 0.01) {
+        const ex = x - px, ey = y - py, d = Math.hypot(ex, ey);
+        if (d < R) { const f = (1 - d / R) ** 2 * pull; dx += ex / (d || 1) * f * 20; dy += ey / (d || 1) * f * 20; hot = f; }
+      }
+      const sw = Math.sin(x * .0042 + y * .0026 - t * .32);
+      if (sw > .93) hot = Math.max(hot, (sw - .93) / .07 * .5);
+      const r = 0.7 + (n + 3) / 6 * 1.5 + hot * 1.2;
+      (hot > 0.18 ? acc : ink).push(x + dx, y + dy, r);
+    }
+    const dots = (arr, c, a) => {
+      ctx.globalAlpha = a; ctx.fillStyle = c; ctx.beginPath();
+      for (let i = 0; i < arr.length; i += 3) { ctx.moveTo(arr[i] + arr[i + 2], arr[i + 1]); ctx.arc(arr[i], arr[i + 1], arr[i + 2], 0, 6.2832); }
+      ctx.fill();
+    };
+    dots(ink, inkC, .4); dots(acc, accC, .9); ctx.globalAlpha = 1;
+  };
+
+  const tick = ms => {
+    raf = 0;
+    if (!visible || document.hidden) return;
+    pull += ((px > -1e3 ? 1 : 0) - pull) * .08;
+    frame(ms / 1000);
+    raf = requestAnimationFrame(tick);
+  };
+  const start = () => { if (!reduce && !raf) raf = requestAnimationFrame(tick); };
+  const fieldRO = new ResizeObserver(size); fieldRO.observe(cv);
+  matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => { colors(); if (reduce) frame(9); });
+  new MutationObserver(() => { colors(); if (reduce) frame(9); }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+  if (!reduce) {
+    const fieldIO = new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) start(); });
+    fieldIO.observe(cv);
+    document.addEventListener("visibilitychange", start);
+    cv.addEventListener("pointermove", e => { const r = cv.getBoundingClientRect(); px = e.clientX - r.left; py = e.clientY - r.top; }, { passive: true });
+    cv.addEventListener("pointerleave", () => { px = py = -1e4; });
+    cv.addEventListener("pointerup", e => { if (e.pointerType !== "mouse") px = py = -1e4; });
+    start();
+  }
 }
 </script>
 </body>
