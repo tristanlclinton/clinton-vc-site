@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tristan Clinton</title>
+<meta name="description" content="Tristan Clinton, growth and fundraising advisor.">
+<link rel="canonical" href="https://clinton.vc/">
+<meta property="og:title" content="Tristan Clinton">
+<meta property="og:description" content="Growth and fundraising advisor.">
+<meta property="og:url" content="https://clinton.vc/">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+<!-- =====================================================================
+     SITE CONFIG — edit everything here. Nothing below needs touching.
+     Lines marked PLACEHOLDER are waiting for your real copy or links.
+     ===================================================================== -->
+<script>
+window.SITE = {
+  name: "Tristan Clinton",
+  domain: "clinton.vc",
+  tagline: "Growth and fundraising advisor",
+
+  // Short bio: one or two sentences. The full story lives on LinkedIn.
+  bio: [
+    "Former investment banker and private equity investor, exited founder and active angel investor. I also advise on fun projects."
+  ],
+  bioMoreLabel: "Full background on LinkedIn",
+
+
+  links: {
+    linkedin: "https://www.linkedin.com/in/tristanclinton/",
+    calendar: "https://calendly.com/jimmyku/myventures"
+  },
+  bookingLine: "If you want to talk about fundraising, growth, or anything else, book a time with me and my partner.",
+  bookingButton: "Book a time with me and my partner",
+
+  // ---------------------------------------------------------------
+  // IN THE ECOSYSTEM (articles): currently HIDDEN.
+  // To turn it back on: fill in each entry's title, date and url below,
+  // then set showArticles to true. The section, its heading and the
+  // nav link all appear again automatically.
+  // Add an entry by copying one line. Dates are YYYY-MM-DD; cards are
+  // sorted newest first. Entries with an empty url are skipped.
+  // ---------------------------------------------------------------
+  showArticles: false,
+  articles: [
+    { title: "Placeholder: BVR article title",     source: "BVR",     date: "2026-11-18", url: "" },
+    { title: "Placeholder: HFR article title",     source: "HFR",     date: "2026-10-02", url: "" },
+    { title: "Placeholder: CoinSub article title", source: "CoinSub", date: "2026-08-21", url: "" }
+  ],
+
+  partner: {
+    name: "Jimmy Ku",
+    role: "Founder, My Ventures",
+    url: "https://jimmyku.com/",
+    urlLabel: "jimmyku.com",
+    linkedin: "https://www.linkedin.com/in/jimmyku/"
+  }
+};
+</script>
+
+
+<style>
+/* VOICE  quiet, private, elegant: an advisor's calling card, not a pitch
+   IDEA   a letterpress card and a fine-ruled ledger: hairlines, air, one ink
+   PICTURE a single hairline compounding curve that draws itself under the name
+   COLOUR white / near-black ink / one deep ultramarine accent; night is ink-blue black
+   TYPE   Instrument Serif for display, Inter for text
+   LAYOUT name across the top, curve band full width beneath; sections as ruled rows, label left, content right; stacked on phones */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1014);--ink:light-dark(#121316,#eceae4);--mute:light-dark(#5f6168,#9a9ca3);--rule:light-dark(#e6e6e3,#24272e);--soft:light-dark(#f6f6f4,#15181e);--acc:light-dark(#2b3a9e,#9fb0ff);--acc-ink:light-dark(#ffffff,#0e1014)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
+.wrap{--gl:max(6vw,20px,env(safe-area-inset-left,0px));--gr:max(6vw,20px,env(safe-area-inset-right,0px));max-width:1120px;margin:0 auto;padding-left:var(--gl);padding-right:var(--gr)}
+.rule{position:relative}
+.rule::before{content:"";position:absolute;top:0;left:var(--gl);right:var(--gr);height:1px;background:var(--rule)}
+.serif{font-family:"Instrument Serif",Georgia,"Times New Roman",serif;font-weight:400}
+a{color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px;border-radius:4px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-block:28px}
+.mark{font-size:22px;text-decoration:none;letter-spacing:-.01em}
+.nav{display:flex;gap:4px 26px;flex-wrap:wrap;font-size:14.5px}
+.nav a{color:var(--mute);text-decoration:none;padding-block:10px}
+.nav a:hover{color:var(--ink)}
+.hero{padding-top:clamp(40px,9vw,120px)}
+
+.hero h1{margin:0;font-size:clamp(58px,11.5vw,136px);line-height:.98;letter-spacing:-.025em;text-wrap:balance}
+.hero p{margin:clamp(18px,2.4vw,28px) 0 0;font-size:clamp(18px,2vw,21px);color:var(--mute);letter-spacing:-.005em}
+.curve{position:relative;height:clamp(150px,24vw,260px);margin-top:clamp(28px,5vw,56px)}
+.curve svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.curve .ln{fill:none;stroke:var(--acc);stroke-width:1.5;stroke-linecap:round}
+.curve .gd{stroke:var(--rule);stroke-width:1}
+.curve .pt{fill:var(--bg);stroke:var(--acc);stroke-width:1.5}
+.curve .area{fill:url(#fade)}
+.draw{animation:draw 2.4s cubic-bezier(.65,0,.35,1) .2s both}
+.pop{animation:pop .6s ease-out both}
+@keyframes draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
+@keyframes pop{from{opacity:0}to{opacity:1}}
+</style>
+<header class="wrap top">
+  <a class="mark serif" href="#top" id="mark">Tristan Clinton</a>
+  <nav class="nav" aria-label="Sections">
+    <a href="#about">About</a>
+    <a href="#ecosystem" id="nav-eco" hidden>In the ecosystem</a>
+    <a href="#partner">Partner</a>
+    <a href="#talk">Book a time</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="wrap hero" aria-labelledby="name">
+  <h1 class="serif" id="name">Tristan Clinton</h1>
+  <p id="tagline">Growth and fundraising advisor</p>
+  <div class="curve" aria-hidden="true"><svg id="curve"></svg></div>
+</section>
+
+<style>
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:24px clamp(24px,5vw,72px);padding-block:clamp(48px,8vw,104px)}
+
+.row.full>.grid{grid-column:1/-1}
+.row>h2{margin:0;font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0;padding-top:.5em}
+.lede p{margin:0 0 1em;font-size:clamp(22px,2.6vw,30px);line-height:1.35;letter-spacing:-.01em;max-width:30em}
+.lede p:last-child{margin-bottom:0}
+.more{margin-top:18px;font-family:Inter,system-ui,sans-serif;font-size:15.5px}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr)}.row>h2{padding-top:0}}
+@media(max-width:600px){.nav{gap:4px 18px;font-size:14px}}
+</style>
+<section class="wrap row rule" id="about" aria-labelledby="about-h">
+  <h2 id="about-h">About</h2>
+  <div>
+    <div class="lede serif" id="bio"></div>
+    <a class="tlink more" id="bio-more" href="#" target="_blank" rel="noopener"><span id="bio-more-label">Full background on LinkedIn</span>
+      <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+  </div>
+</section>
+
+<style>
+.talk p{margin:0 0 28px;font-size:18px;max-width:34em}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:50px;padding:0 24px;border-radius:999px;font-size:15.5px;font-weight:500;text-decoration:none;border:1px solid var(--ink);transition:background .2s,color .2s,border-color .2s,transform .2s}
+.btn svg{width:16px;height:16px;flex:none;transition:transform .2s}
+.btn.pri{background:var(--ink);color:var(--bg)}
+.btn.pri:hover{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.btn.sec:hover{border-color:var(--acc);color:var(--acc)}
+.btn:hover svg{transform:translateX(3px)}
+@media(max-width:420px){.btn{width:100%;justify-content:center}}
+</style>
+<section class="wrap row rule talk" id="talk" aria-labelledby="talk-h">
+  <h2 id="talk-h">Talk</h2>
+  <div>
+    <p id="booking-line"></p>
+
+    <div class="btns">
+      <a class="btn pri" id="cal-btn" href="#" target="_blank" rel="noopener"><span id="cal-label">Book a time with me and my partner</span>
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 8h11M9 4l4 4-4 4"/></svg></a>
+      <a class="btn sec" id="li-btn" href="#" target="_blank" rel="noopener">LinkedIn
+        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<style>
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+@media(min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:640px) and (max-width:860px){.card{padding:20px}.card h3{font-size:22px}}
+.card{display:flex;flex-direction:column;gap:22px;min-height:210px;padding:24px;border:1px solid var(--rule);border-radius:14px;text-decoration:none;background:var(--bg);transition:border-color .25s,background .25s,transform .25s}
+.card:hover{border-color:var(--acc);background:var(--soft);transform:translateY(-2px)}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:13.5px;color:var(--mute)}
+.meta b{font-weight:600;color:var(--ink)}
+.meta time{white-space:nowrap;font-variant-numeric:tabular-nums}
+.card h3{margin:0;font-size:25px;line-height:1.15;letter-spacing:-.01em;text-wrap:balance;flex:1}
+.go{display:flex;align-items:center;gap:8px;font-size:13.5px;color:var(--mute);transition:color .25s}
+.card:hover .go{color:var(--acc)}
+</style>
+<section class="wrap row rule full" id="ecosystem" hidden aria-labelledby="eco-h">
+  <h2 id="eco-h">In the ecosystem</h2>
+  <div class="grid" id="articles"></div>
+</section>
+
+<style>
+.partner{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px 28px;align-items:start}
+.mono{width:84px;height:84px;border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;font-size:34px;color:var(--acc);background:var(--soft)}
+.partner h3{margin:0;font-size:clamp(34px,4vw,44px);line-height:1.05;letter-spacing:-.02em}
+.role{margin:6px 0 14px;color:var(--mute);font-size:15.5px}
+
+.tlink{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-weight:500;text-decoration:none;color:var(--acc);border-bottom:1px solid transparent;transition:border-color .2s}
+.tlink:hover{border-color:var(--acc)}
+.plinks{display:flex;flex-wrap:wrap;gap:4px 28px}
+@media(max-width:480px){.partner{grid-template-columns:minmax(0,1fr)}.mono{width:64px;height:64px;font-size:26px}}
+</style>
+<section class="wrap row rule" id="partner" aria-labelledby="partner-h">
+  <h2 id="partner-h">Partner</h2>
+  <div class="partner">
+    <div class="mono serif" id="p-mono" aria-hidden="true"></div>
+    <div>
+      <h3 class="serif" id="p-name"></h3>
+      <div class="role" id="p-role"></div>
+      <div class="plinks">
+        <a class="tlink" id="p-link" href="#" target="_blank" rel="noopener"><span id="p-label"></span>
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+        <a class="tlink" id="p-li" href="#" target="_blank" rel="noopener">LinkedIn
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M6 5h5v5"/></svg></a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<style>
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px 24px;flex-wrap:wrap;padding-block:36px 44px;font-size:14px;color:var(--mute)}
+.foot nav{display:flex;gap:22px;flex-wrap:wrap}
+.foot a{text-decoration:none;padding-block:10px}
+.foot a:hover{color:var(--ink)}
+</style>
+<footer class="wrap foot rule">
+  <span>© <span id="yr"></span> <span id="f-name">Tristan Clinton</span> · <span id="f-domain">clinton.vc</span></span>
+  <nav aria-label="Footer">
+
+    <a id="f-li" href="#" target="_blank" rel="noopener">LinkedIn</a>
+    <a id="f-cal" href="#" target="_blank" rel="noopener">Book a time</a>
+  </nav>
+</footer>
+
+<script>
+{
+  const S = window.SITE || {};
+  const $ = id => document.getElementById(id);
+  const txt = (id, v) => { const el = $(id); if (el && v != null) el.textContent = v; };
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const safeUrl = u => /^(https?:|mailto:)/i.test(String(u || "")) ? String(u) : "#";
+  const link = (id, u) => { const el = $(id); if (el) el.href = safeUrl(u); };
+
+  // Identity
+  txt("mark", S.name); txt("name", S.name); txt("f-name", S.name);
+  txt("tagline", S.tagline); txt("f-domain", S.domain);
+  if (S.name) document.title = S.name;
+  txt("yr", new Date().getFullYear());
+
+  // Bio
+  $("bio").innerHTML = (S.bio || []).map(p => `<p>${esc(p)}</p>`).join("");
+  txt("bio-more-label", S.bioMoreLabel);
+
+  // Links
+  const L = S.links || {};
+  txt("booking-line", S.bookingLine);
+  link("cal-btn", L.calendar); link("f-cal", L.calendar);
+  link("li-btn", L.linkedin);  link("f-li", L.linkedin); link("bio-more", L.linkedin);
+  txt("cal-label", S.bookingButton);
+
+  // Articles, newest first; dates parsed as local calendar days
+
+  const parse = d => { const [y, m, dd] = String(d || "").split("-").map(Number); return y ? new Date(y, (m || 1) - 1, dd || 1) : null; };
+  const fmt = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" });
+  const showArts = S.showArticles === true;
+  const arts = (showArts ? S.articles || [] : []).filter(a => /^https?:/i.test(a.url || "")).sort((a, b) => (parse(b.date) || 0) - (parse(a.date) || 0));
+  $("articles").innerHTML = arts.length ? arts.map(a => {
+    const d = parse(a.date);
+    return `<a class="card" href="${esc(safeUrl(a.url))}" target="_blank" rel="noopener">
+      <div class="meta"><b>${esc(a.source)}</b>${d ? `<time datetime="${esc(a.date)}">${esc(fmt.format(d))}</time>` : ""}</div>
+      <h3 class="serif">${esc(a.title)}</h3>
+      <span class="go">Read article <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 11 11 5M6 5h5v5"/></svg></span>
+    </a>`;
+  }).join("") : "";
+  if (showArts && arts.length) { $("ecosystem").hidden = false; $("nav-eco").hidden = false; }
+
+  // Partner
+  const P = S.partner || {};
+  txt("p-name", P.name); txt("p-role", P.role); txt("p-label", P.urlLabel || "Website");
+  link("p-link", P.url); link("p-li", P.linkedin);
+  $("p-mono").textContent = String(P.name || "").split(/\s+/).map(w => w[0] || "").join("").slice(0, 2).toUpperCase();
+
+  // Hero curve: a compounding line drawn at true pixel size
+  const svg = $("curve");
+  let drawn = false;
+  const draw = () => {
+    const W = svg.clientWidth, H = svg.clientHeight;
+    if (!W || !H) return;
+    const pad = 6, k = 3.1, n = 90;
+    const f = t => (Math.exp(k * t) - 1) / (Math.exp(k) - 1);
+    const pts = [];
+    for (let i = 0; i <= n; i++) { const t = i / n; pts.push([pad + t * (W - pad * 2), H - pad - f(t) * (H - pad * 2) * 0.92]); }
+    const d = pts.map((p, i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join("");
+    const cols = W < 520 ? 4 : 8;
+
+    let grid = "";
+    for (let i = 1; i < cols; i++) { const x = (W * i / cols).toFixed(1); grid += `<line class="gd" x1="${x}" x2="${x}" y1="0" y2="${H}"/>`; }
+    const marks = [0.25, 0.5, 0.75, 1].map(t => pts[Math.round(t * n)]);
+    const anim = drawn ? "" : "draw";
+    svg.innerHTML = `<defs><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="var(--acc)" stop-opacity=".10"/><stop offset="1" stop-color="var(--acc)" stop-opacity="0"/></linearGradient></defs>
+      ${grid}
+      <path class="area ${drawn ? "" : "pop"}" style="animation-delay:1.6s" d="${d}L${W - pad} ${H - pad}L${pad} ${H - pad}Z"/>
+      <path class="ln ${anim}" id="ln" d="${d}"/>
+      ${marks.map((p, i) => `<circle class="pt ${drawn ? "" : "pop"}" style="animation-delay:${(0.9 + i * 0.45).toFixed(2)}s" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i === 3 ? 5 : 3.5}"/>`).join("")}`;
+    const ln = $("ln");
+    if (!drawn && ln.getTotalLength) {
+      const len = ln.getTotalLength();
+      ln.style.strokeDasharray = len; ln.style.setProperty("--len", len);
+    }
+    drawn = true;
+  };
+  const curveRO = new ResizeObserver(draw);
+  curveRO.observe(svg);
+}
+</script>
+</body>
+</html>
