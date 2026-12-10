@@ -38,7 +38,7 @@ header{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;justify-conte
 .pill{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:99px;background:var(--fg);color:var(--bg);font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;transition:transform .45s var(--ease),background .4s,color .4s;position:relative}
 .pill .r{display:block;height:1.35em;overflow:hidden;line-height:1.35}
 .pill .r span{display:block;transition:transform .55s var(--ease)}
-.pill .r i{display:block;font-style:normal}
+.pill .r i{display:block;font-style:normal;white-space:nowrap}
 .pill:hover .r span,.pill:focus-visible .r span{transform:translateY(-100%)}
 .pill:hover{transform:scale(1.035)}
 .pill.acc{background:var(--acc);color:#fff}
@@ -67,7 +67,7 @@ section{padding:0 var(--pad);position:relative}
 .big .w{opacity:.16;transition:opacity .4s}
 .big .w.on{opacity:1}
 .in .pill,.in .btns{margin-top:clamp(30px,5vh,48px)}
-.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.btns .pill{flex:none}
 .btns .pill{margin-top:0!important}
 .pn{font-weight:500;font-size:clamp(52px,9.4vw,150px);line-height:.92;letter-spacing:-.05em;font-variation-settings:"opsz" 96}
 .pr{margin-top:18px;color:var(--mute);font-size:20px}
@@ -87,7 +87,7 @@ footer a:hover{color:var(--fg)}
   .pane.l .in,.pane.r .in{width:100%;margin:0}
   .cnt{display:none}
   .pill.lg{height:auto;min-height:56px;padding:14px 26px;font-size:18px;white-space:normal;text-align:center}
-  .pill .r i+i{display:none}.pill .r{height:auto}.pill:hover .r span{transform:none}
+  .pill .r i+i{display:none}.pill .r{height:auto}.pill .r i{white-space:normal}.pill:hover .r span{transform:none}
   .pn{font-size:clamp(52px,17vw,90px)}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.js .rv{opacity:1;transform:none}.hero h1 .m span{transform:none}.hero .row{opacity:1;transform:none}.big .w{opacity:1}.bar{display:none}}
