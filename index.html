@@ -88,10 +88,12 @@
   .kicker::before,.kicker::after{content:"";width:26px;height:1px;background:currentColor;opacity:.6}
 
   h1.hero{
-    font-size:clamp(3.2rem,9vw,7.5rem);line-height:.98;font-weight:800;letter-spacing:-.02em;
+    font-size:clamp(2.6rem,6.5vw,5rem);line-height:1.02;font-weight:800;letter-spacing:-.02em;
     color:var(--ink);
   }
-  h1.hero em{font-style:normal;color:#fff8ec;text-shadow:0 2px 26px rgba(51,32,59,.35)}
+  h1.hero em{font-style:normal;color:inherit}
+  #top{align-items:flex-start}
+  #top .content{padding-top:clamp(96px,15vh,140px)}
   .hero-sub{
     margin-top:26px;font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;
     color:#4d2f54;
@@ -151,7 +153,7 @@
     background:linear-gradient(180deg,#aee3f5 0%,#e8f9ff 55%,#dff3d8 100%);
     overflow:hidden;
   }
-  .valley .content{padding:0;max-width:1100px;margin:0 auto}
+  .valley .content{padding:0;max-width:1000px;margin:0 auto}
   .valley h2{color:var(--ink);font-size:clamp(2rem,5vw,3.4rem);font-weight:800;letter-spacing:-.01em;text-align:center}
   .valley .kicker{color:#3e6b3a}
   .valley-grid{
@@ -197,6 +199,9 @@
   footer a{color:#fff8ec;text-decoration:none;border-bottom:1px solid rgba(255,248,236,.35);padding-bottom:2px}
   footer a:hover{border-color:#fff8ec}
 
+  @media (max-width:1320px){
+    .rail a span.lbl{display:none}
+  }
   @media (max-width:900px){
     .valley-grid{grid-template-columns:repeat(2,1fr)}
   }
@@ -207,6 +212,8 @@
     .rail{display:none}
     .card{padding:36px 26px;max-width:100%}
     .content{padding:100px 18px}
+    h1.hero{font-size:clamp(2rem,9vw,2.6rem)}
+    #top .content{padding-top:90px}
     .valley{padding:90px 5vw 100px}
     .valley-grid{gap:14px}
   }
@@ -288,7 +295,7 @@
         <line x1="1320" y1="800" x2="1500" y2="800"/>
       </g>
       <!-- Golden Gate -->
-      <g fill="none" stroke="#d64533">
+      <g fill="none" stroke="#d64533" transform="translate(0,90)">
         <path d="M260 620 Q 520 420 780 620" stroke-width="10"/>
         <path d="M780 620 Q 1040 430 1300 620" stroke-width="10"/>
         <g stroke-width="2.5" opacity=".85">
@@ -301,7 +308,7 @@
         </g>
         <line x1="240" y1="620" x2="1320" y2="620" stroke-width="14"/>
       </g>
-      <g fill="#d64533">
+      <g fill="#d64533" transform="translate(0,90)">
         <!-- tower 1 -->
         <rect x="498" y="380" width="22" height="260"/><rect x="544" y="380" width="22" height="260"/>
         <rect x="492" y="420" width="80" height="14"/><rect x="492" y="500" width="80" height="14"/>
@@ -325,7 +332,7 @@
 
   <div class="content">
     <span class="kicker" style="color:#4d2f54">Stop 01 · The Golden Gate</span>
-    <h1 class="hero">Growth and<br><em>fundraising</em><br>advisor</h1>
+    <h1 class="hero">Growth and<br><em>fundraising advisor</em></h1>
     <div class="hero-sub">San Francisco &nbsp;·&nbsp; clinton.vc</div>
   </div>
   <div class="scroll-cue">Scroll</div>
