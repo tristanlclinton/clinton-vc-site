@@ -59,8 +59,8 @@ section{padding:0 var(--pad);position:relative}
 .sc i{display:block;width:1px;height:28px;background:currentColor;transform-origin:top;animation:ln 2.2s var(--ease) infinite}
 @keyframes ln{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
 .pane{min-height:88svh;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line);padding-top:clamp(60px,10vh,120px);padding-bottom:clamp(60px,10vh,120px)}
-.pane.l .in{margin-left:0;max-width:min(54%,1000px)}
-.pane.r .in{margin-left:auto;max-width:min(56%,1000px)}
+.pane.l .in{margin-left:0;width:min(54%,1000px)}
+.pane.r .in{margin-left:auto;width:min(56%,1000px)}
 .lab{color:var(--mute);margin-bottom:26px;display:flex;gap:12px;align-items:center}
 .lab::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--acc)}
 .big{font-weight:500;font-size:clamp(30px,4.5vw,72px);line-height:1.04;letter-spacing:-.04em;font-variation-settings:"opsz" 60}
@@ -84,7 +84,7 @@ footer a:hover{color:var(--fg)}
   header{padding:16px var(--pad)}
   .hero{justify-content:flex-end;padding-bottom:48px}
   .pane{min-height:0}
-  .pane.l .in,.pane.r .in{max-width:none;margin:0}
+  .pane.l .in,.pane.r .in{width:100%;margin:0}
   .cnt{display:none}
   .pill.lg{height:auto;min-height:56px;padding:14px 26px;font-size:18px;white-space:normal;text-align:center}
   .pill .r i+i{display:none}.pill .r{height:auto}.pill:hover .r span{transform:none}
